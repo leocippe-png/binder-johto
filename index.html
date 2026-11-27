@@ -287,9 +287,11 @@ a.btn{text-decoration:none;color:var(--ink)}
 .ck-q input{font-size:18px;padding:12px 14px}
 .ck-photo{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;padding:10px 16px;font-weight:700;background:var(--leather);color:#f1ead6;border-color:var(--leather);position:relative}
 .ck-photo.busy{opacity:.7;pointer-events:none}
+.ck-photo{gap:8px}.ck-photo svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.ck-read{display:flex;gap:10px;align-items:center}.ck-read img{width:44px;height:60px;object-fit:cover;border-radius:4px;border:1px solid var(--line);flex:none}
 .ck-status{margin:0;font-size:13px;color:var(--muted);min-height:1em}
 .ck-empty{background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:14px 18px;color:var(--muted);font-size:14px}
-.ck-empty p{margin:0 0 6px}.ck-empty ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.ck-empty p{margin:0 0 6px}.ck-empty .ck-tip{margin:10px 0 0}.ck-empty ul{margin:0;padding-left:18px;display:grid;gap:4px}
 code{font-family:var(--f-mono);font-size:.92em;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 4px}
 .ck-card{--tone:var(--gold);--tone-soft:var(--gold-soft);background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--tone);border-radius:12px;padding:14px 16px;display:grid;gap:12px}
 .ck-card.need{--tone:var(--gold);--tone-soft:var(--gold-soft)}
@@ -1823,9 +1825,9 @@ const CK=document.getElementById("v-check");
 CK.innerHTML=`<div class="wl-head"><div><h2>Controlla una carta</h2><p><span class="owner-only">Con una carta in mano, scrivi il numero stampato in basso (per esempio 12/165) oppure il nome: ti dico se ti serve e in quale tasca va.</span><span class="viewer-only">Hai una carta che potrebbe servire a Leo? Scrivi il numero stampato in basso (per esempio 12/165) oppure il nome.</span></p></div></div>
  <div class="ck-bar">
   <label class="search ck-q"><span class="sr">Numero o nome della carta</span><input type="search" id="ck-q" placeholder="Numero (12/165) o nome della carta" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label>
-  <label class="btn ck-photo" id="ck-photo-l" hidden><span>Fotografa la carta</span><input type="file" id="ck-photo" class="sr"></label>
+  <label class="btn ck-photo" id="ck-photo-l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg><span>Fotografa la carta</span><input type="file" id="ck-photo" class="sr" accept="image/*" capture="environment"></label>
  </div>
- <p class="ck-status" id="ck-status" aria-live="polite"></p>
+ <div class="ck-read"><img id="ck-shot" alt="La foto appena letta" hidden><p class="ck-status" id="ck-status" aria-live="polite"></p></div>
  <div id="ck-out" aria-live="polite"></div>
  <section class="ck-log" id="ck-log" hidden><div class="ck-log-h"><h3>Controllate adesso</h3><button class="linkbtn" id="ck-log-clear">Svuota</button></div><ol id="ck-log-list"></ol></section>`;
 const ckQ=document.getElementById("ck-q"),ckOut=document.getElementById("ck-out"),ckStatus=document.getElementById("ck-status");
@@ -1878,7 +1880,7 @@ function ckRow(x){const st=getS(x.id),p=parseSet(x);
  return `<button class="ck-row" data-ck="pick" data-id="${x.id}">${th(x)}<span class="ck-rt"><b>${esc(itName(x.n))}</b> <span>${esc(setIt(p.set))} · ${esc(p.num||"—")}${p.variant?" · "+esc(p.variant):""}</span></span><span class="ck-rs">${lbl} · p. ${x.page}</span></button>`}
 let ckPick=null;
 function ckRun(){const q=ckQ.value.trim();
- if(!q){ckOut.innerHTML=`<div class="ck-empty"><p>Cosa scrivere:</p><ul><li>il <b>numero</b> stampato in basso, con o senza il totale: <code>12/165</code>, <code>016/128</code>, <code>TG12</code>, <code>XY177</code></li><li>oppure il <b>nome</b>, in italiano o in inglese: <code>Feraligatr</code>, <code>Psyduck di Misty</code></li><li>meglio ancora entrambi: <code>Meganium 18/165</code></li></ul></div>`;return}
+ if(!q){ckOut.innerHTML=`<div class="ck-empty"><p>Cosa scrivere:</p><ul><li>il <b>numero</b> stampato in basso, con o senza il totale: <code>12/165</code>, <code>016/128</code>, <code>TG12</code>, <code>XY177</code></li><li>oppure il <b>nome</b>, in italiano o in inglese: <code>Feraligatr</code>, <code>Psyduck di Misty</code></li><li>meglio ancora entrambi: <code>Meganium 18/165</code></li></ul><p class="ck-tip">Oppure tocca <b>Fotografa la carta</b>: leggo nome e numero dalla foto. Tienila dritta, che riempia l'inquadratura, senza riflessi.</p></div>`;return}
  const Q=ckParse(q);
  if(ckPick){const x=byId[ckPick];if(x&&ckScore(x,Q)>0){ckOut.innerHTML=verdict(x);return}ckPick=null}
  const sc=CARDS.map(x=>[x,ckScore(x,Q)]).filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]||setRank(parseSet(a[0]).set)-setRank(parseSet(b[0]).set));
@@ -1915,27 +1917,64 @@ CK.addEventListener("click",e=>{const b=e.target.closest("[data-ck]");if(!b)retu
 function ckRefresh(){if(CK.hidden)return;const a=document.activeElement,f=a&&a.dataset&&a.dataset.ck?a.dataset.ck:null;ckRun();
  if(f){const b=ckOut.querySelector(`[data-ck="${f==="put"?"next":f}"]`);b&&b.focus({preventScroll:true})}}
 ckRun();
-// lettura da foto: solo se questa vista può mandare immagini a Claude
-let ckSample=null;const ckPhoto=document.getElementById("ck-photo"),ckPhotoL=document.getElementById("ck-photo-l");
-(async()=>{let s=null;try{s=await claude.use("sample")}catch(e){}if(!s)return;let lim=null;try{lim=await s.limits()}catch(e){}
- if(!lim||!lim.images)return;ckSample={fn:s,lim:lim.images};ckPhoto.accept=lim.images.mediaTypes.join(",");ckPhoto.setAttribute("capture","environment");ckPhotoL.hidden=false})();
-const CK_PROMPT=`La foto mostra una carta del Gioco di Carte Collezionabili Pokémon. Leggi quello che è stampato sulla carta e rispondi solo con un oggetto JSON in questa forma:
-{"ok":true,"name":"nome della carta esattamente come stampato","number":"numero di collezione stampato in basso, per esempio 12/165, 016/128, TG12/TG30 o XY177; stringa vuota se non si legge","language":"codice della lingua in cui è stampata la carta: it, en, ja, fr, de, es o altro"}
-Se nella foto non c'è una carta Pokémon, o non si legge niente, rispondi {"ok":false}.`;
-const CK_ERR={not_granted:"Lettura da foto non autorizzata: scrivi il numero qui sopra.",sampling_disabled:"La lettura da foto non è disponibile per questo account: scrivi il numero qui sopra.",not_declared:"La lettura da foto non è disponibile: scrivi il numero.",capability_disabled:"La lettura da foto non è disponibile qui: scrivi il numero.",capability_removed:"La lettura da foto non è disponibile su questa app: scrivi il numero.",images_unavailable:"Da qui non posso leggere le foto: scrivi il numero.",rate_limited:"Troppe letture ravvicinate: riprova tra poco o scrivi il numero.",image_rejected:"Questa foto non va bene: riprova più vicino, con la carta a fuoco e ben illuminata.",session_expired:"Devi accedere di nuovo a Claude per leggere le foto.",refused:"Non sono riuscito a leggere questa foto: scrivi il numero.",empty_completion:"Non sono riuscito a leggere la carta: riprova o scrivi il numero.",invalid_json:"Non sono riuscito a leggere la carta: riprova o scrivi il numero."};
-const CK_HIDE=["not_granted","sampling_disabled","not_declared","capability_disabled","capability_removed","images_unavailable"];
-const LANGS={it:"italiano",en:"inglese",ja:"giapponese",fr:"francese",de:"tedesco",es:"spagnolo"};
-ckPhoto.addEventListener("change",async()=>{const f=ckPhoto.files&&ckPhoto.files[0];ckPhoto.value="";if(!f||!ckSample)return;
- if(f.size>ckSample.lim.maxInputBytes){ckStatus.textContent="La foto è troppo pesante: riprova con una foto normale, non in alta risoluzione.";return}
- ckPhotoL.classList.add("busy");ckPhotoL.querySelector("span").textContent="Leggo la carta…";ckStatus.textContent="Sto leggendo nome e numero dalla foto, ci vogliono pochi secondi.";
- try{const r=await ckSample.fn.json(CK_PROMPT,{images:[f],modelTier:"quick"});
-  if(!r||!r.ok||!(r.name||r.number)){ckStatus.textContent="Non riesco a leggere la carta da questa foto: riprova più vicino o scrivi il numero.";return}
-  ckPick=null;ckJust=null;ckQ.value=[r.name,r.number].filter(Boolean).join(" ");ckRun();
-  const lg=String(r.language||"").toLowerCase();
-  ckStatus.textContent=`Letto dalla foto: «${ckQ.value}»${lg&&lg!=="it"?`, carta in ${LANGS[lg]||lg}`:""}. Se ho letto male, correggi qui sopra.`+(lg&&lg!=="it"?" Attenzione: il binder la vuole in italiano.":"")}
- catch(e){const c=e&&e.code;if(c==="cancelled"){ckStatus.textContent="";return}
-  ckStatus.textContent=CK_ERR[c]||"Lettura non riuscita: riprova tra poco o scrivi il numero.";if(CK_HIDE.includes(c))ckPhotoL.hidden=true}
- finally{ckPhotoL.classList.remove("busy");ckPhotoL.querySelector("span").textContent="Fotografa la carta"}});
+// ---- Lettura da foto: OCR nel telefono (Tesseract.js), niente server e niente costi ----
+const ckPhoto=document.getElementById("ck-photo"),ckPhotoL=document.getElementById("ck-photo-l"),ckShot=document.getElementById("ck-shot");
+const OCR_JS="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
+let ocrP=null,ocrMsg=null;
+function ocrLoad(){if(ocrP)return ocrP;
+ ocrP=new Promise((ok,ko)=>{if(window.Tesseract)return ok();const sc=document.createElement("script");sc.src=OCR_JS;sc.onload=ok;sc.onerror=()=>ko(new Error("script"));document.head.appendChild(sc)})
+  .then(()=>Tesseract.createWorker("eng",1,{logger:m=>{if(ocrMsg&&/loading|initializ/.test(m.status||""))ocrMsg(m)}}))
+  .catch(e=>{ocrP=null;throw e});return ocrP}
+const ckImg=f=>new Promise((ok,ko)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>ok(im);im.onerror=()=>{URL.revokeObjectURL(u);ko(new Error("img"))};im.src=u});
+// una fascia della foto, in scala di grigi con il contrasto tirato: l'OCR legge meglio
+function ckBand(im,y0,y1,maxW){const W=im.naturalWidth,H=im.naturalHeight,sy=H*y0,sh=H*(y1-y0),k=Math.min(3,maxW/W);
+ const c=document.createElement("canvas");c.width=Math.max(1,Math.round(W*k));c.height=Math.max(1,Math.round(sh*k));const g=c.getContext("2d",{willReadFrequently:true});
+ g.drawImage(im,0,sy,W,sh,0,0,c.width,c.height);const d=g.getImageData(0,0,c.width,c.height),a=d.data,hist=new Uint32Array(256);
+ for(let i=0;i<a.length;i+=4){const v=(a[i]*299+a[i+1]*587+a[i+2]*114)/1000|0;a[i]=v;hist[v]++}
+ let lo=0,hi=255,n=0,cut=c.width*c.height*.01;while(lo<255&&(n+=hist[lo])<cut)lo++;n=0;while(hi>0&&(n+=hist[hi])<cut)hi--;const sp=Math.max(1,hi-lo);
+ for(let i=0;i<a.length;i+=4){const v=Math.max(0,Math.min(255,(a[i]-lo)*255/sp));a[i]=a[i+1]=a[i+2]=v}g.putImageData(d,0,0);return c}
+// i numeri di collezione: 12/165, 016/128, TG12/TG30, GG24/GG70, XY177, SVP 203…
+const PROMO=/\b(XY|SM|SWSH|SVP|BW|DP|HGSS)\s?[-–]?\s?([0-9OoIl]{1,3})\b/g;
+function ckNums(txt){const out=[],fix=v=>v.replace(/[Oo]/g,"0").replace(/[Il|]/g,"1");
+ const re=/\b((?:TG|GG)?[0-9OoIl]{1,3})\s*[\/|\\⁄]\s*((?:TG|GG)?[0-9OoIl]{2,3})\b/g;let m;
+ while(m=re.exec(txt)){const a=fix(m[1].replace(/^(TG|GG)/,"")),b=fix(m[2].replace(/^(TG|GG)/,"")),pre=(m[1].match(/^(TG|GG)/)||[""])[0];if(/^\d+$/.test(a)&&/^\d+$/.test(b))out.push(nnum(pre+a+"/"+pre+b))}
+ while(m=PROMO.exec(txt)){const n=fix(m[2]);if(/^\d+$/.test(n))out.push(nnum(m[1]+n))}
+ return out}
+const ckDist=(a,b)=>{const m=a.length,n=b.length;if(!m||!n)return Math.max(m,n);let p=[...Array(n+1).keys()];
+ for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]};
+// dizionario dei nomi presenti nel binder (italiano e inglese), parola per parola
+function ckDict(){const D=new Map();CARDS.forEach(x=>[itName(x.n),enName(x.n)].forEach(nm=>String(nm||"").split(/[\s(),·]+/).forEach(w=>{const k=norm(w).replace(/[^a-z0-9'’-]/g,"");if(k.length>=4&&!/^(della|degli|team|rocket|alto|basso|luce|prime|legend)$/.test(k)&&!D.has(k))D.set(k,w.replace(/[(),]/g,""))})));return D}
+function ckName(words,D){let best=null;
+ for(const w of words){const k=norm(w.text).replace(/[^a-z0-9'’-]/g,"");if(k.length<4)continue;
+  for(const [dk,disp] of D){if(Math.abs(dk.length-k.length)>2)continue;const sim=1-ckDist(k,dk)/Math.max(k.length,dk.length);if(sim<.75)continue;
+   const sc=sim*sim*(w.h||1)*(w.top?1.6:1);if(!best||sc>best.sc)best={sc,name:disp}}}
+ return best&&best.name}
+async function ckRead(f){
+ const im=await ckImg(f);ckShot.src=im.src;ckShot.hidden=false;
+ const W=await ocrLoad();ocrMsg=null;const words=[];let all="";
+ const pass=async(c,tag)=>{const r=(await W.recognize(c)).data;all+="\n"+r.text;const mh=Math.max(1,...r.words.map(w=>w.bbox.y1-w.bbox.y0));
+  r.words.forEach(w=>{if(w.confidence>30)words.push({text:w.text,h:(w.bbox.y1-w.bbox.y0)/mh,top:tag==="top"})})};
+ ckStatus.textContent="Leggo il numero in basso…";
+ await pass(ckBand(im,.82,1,2200),"bottom");
+ ckStatus.textContent="Leggo il nome in alto…";
+ await pass(ckBand(im,0,.2,1800),"top");
+ let nums=ckNums(all);
+ if(!nums.length){ckStatus.textContent="Cerco il numero nel resto della foto…";await pass(ckBand(im,0,1,1600),"all");nums=ckNums(all)}
+ const inBinder=n=>CARDS.some(x=>nnum(parseSet(x).num)===n||nnum(parseSet(x).num).split("/")[0]===n);
+ const num=nums.find(inBinder)||nums[0]||"";
+ const name=ckName(words,ckDict());
+ const lang=/\bPS\s?\d/.test(all)?"it":/\bHP\b/.test(all)?"en":"";
+ return {name,num,lang}}
+ckPhoto.addEventListener("change",async()=>{const f=ckPhoto.files&&ckPhoto.files[0];ckPhoto.value="";if(!f)return;
+ const lbl=ckPhotoL.querySelector("span");ckPhotoL.classList.add("busy");lbl.textContent="Leggo la carta…";
+ ocrMsg=m=>{ckStatus.textContent=`La prima volta scarico il lettore di testo (circa 6 MB)… ${Math.round((m.progress||0)*100)}%`};
+ ckStatus.textContent=window.Tesseract?"Leggo la foto…":"Preparo il lettore di testo…";
+ try{const r=await ckRead(f);
+  if(!r.name&&!r.num){ckStatus.textContent="Non riesco a leggere la carta da questa foto. Riprova con la carta dritta, che riempia la foto, ben illuminata e senza riflessi; oppure scrivi il numero qui sopra.";return}
+  ckPick=null;ckJust=null;ckQ.value=[r.name,r.num.toUpperCase()].filter(Boolean).join(" ");ckRun();
+  ckStatus.textContent=`Letto dalla foto: «${ckQ.value}».${!r.num?" Il numero non si legge: guardalo in basso e aggiungilo qui sopra.":!r.name?" Il nome non si legge, ho cercato solo il numero.":""} Se ho letto male, correggi qui sopra.`+(r.lang==="en"?" Sembra una carta in inglese: il binder la vuole in italiano.":"")}
+ catch(e){ckStatus.textContent=navigator.onLine===false?"Per la prima lettura da foto serve la connessione: dopo funziona anche senza.":"Lettura non riuscita: riprova o scrivi il numero qui sopra."}
+ finally{ocrMsg=null;ckPhotoL.classList.remove("busy");lbl.textContent="Fotografa la carta"}});
 render();
 if(!location.hash){let lv=null;try{lv=localStorage.getItem(KEY+"-view")}catch(e){}if(lv&&lv!=="binder"&&VIEWS[lv]){try{history.replaceState(null,"","#"+lv)}catch(e){}}}
 showView();
