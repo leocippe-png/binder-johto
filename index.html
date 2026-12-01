@@ -953,13 +953,20 @@ applyMods();
 const TCG={"Fossil":"base/base3","Neo Genesis":"neo/neo1","Neo Discovery":"neo/neo2","Neo Revelation":"neo/neo3","Neo Destiny":"neo/neo4","Expedition":"ecard/ecard1","Aquapolis":"ecard/ecard2","Legends Awakened":"dp/dp6","HeartGold SoulSilver":"hgss/hgss1","Unleashed":"hgss/hgss2","Undaunted":"hgss/hgss3","Triumphant":"hgss/hgss4","Call of Legends":"col/col1","XY Promo":"xy/xyp","Lost Thunder":"sm/sm8","Team Up":"sm/sm9","Dragon Majesty":"sm/sm7.5","Unbroken Bonds":"sm/sm10","Cosmic Eclipse":"sm/sm12","Battle Styles":"swsh/swsh5","Brilliant Stars":"swsh/swsh9","Astral Radiance":"swsh/swsh10","Lost Origin":"swsh/swsh11","Silver Tempest":"swsh/swsh12","Crown Zenith":"swsh/swsh12.5","Paldea Evolved":"sv/sv02","Obsidian Flames":"sv/sv03","Paradox Rift":"sv/sv04","Temporal Forces":"sv/sv05","Shrouded Fable":"sv/sv06.5","Stellar Crown":"sv/sv07","Surging Sparks":"sv/sv08","Journey Together":"sv/sv09","Destined Rivals":"sv/sv10","Mega Evolution":"me/me01","Ascended Heroes":"me/me02.5","30th Celebration":"me/30th"};
 const NOIT=/^(base|neo|ecard)\//;let IMGEN={};try{IMGEN=JSON.parse(localStorage.getItem(KEY+"-imgen")||"{}")||{}}catch(e){}
 // riferimento TCGdex di una carta: serie, set e numero come li usa TCGdex
-function tcgRef(x){if(!x||x.t!=="c")return null;
+function tcgRef(x,sets){if(!x||x.t!=="c")return null;
  const im=x.img&&x.img.match(/assets\.tcgdex\.net\/[a-z]+\/([^/]+)\/([^/]+)\/([^/?#]+)/);if(im)return{serie:im[1],set:im[2],lid:decodeURIComponent(im[3]).replace(/\/(low|high)\.webp$/,"")};
- const [main]=x.s.split(" · ");const m=main.match(/^(.*?)\s+(\S*\d\S*|ONE)$/);if(!m||!TCG[m[1]])return null;
- let [serie,set]=TCG[m[1]].split("/"),lid=m[2].split("/")[0];
+ // «Neo Genesis - 1/111», «Destined Rivals 238/182 - SIR»: via i trattini di contorno
+ const main=x.s.split(" · ")[0].replace(/\s+[-–]\s+(?=[A-Za-z]{0,4}-?\d)/," ").replace(/\s+[-–]\s+.*$/,"").trim();
+ const m=main.match(/^(.*?)\s+(\S*\d\S*|ONE)$/);if(!m)return null;
+ let name=m[1],lid=m[2].split("/")[0];const PP={svp:"svp",swsh:"swshp",sm:"smp",xy:"xyp",bw:"bwp",hgss:"hgssp",dp:"dpp",np:"np",mep:"mep"};
+ // promo scritte come «SVP-203» o «SVP 203» dopo il nome del set
+ let pm=lid.match(/^([A-Za-z]+)-(\d+)$/);if(pm&&PP[pm[1].toLowerCase()])return{serie:"",set:PP[pm[1].toLowerCase()],lid:pm[2]};
+ pm=name.match(/^(.*?)\s*\b([A-Za-z]+)$/);if(pm&&PP[pm[2].toLowerCase()]&&!TCG[name]&&/^\d+$/.test(lid))return{serie:"",set:PP[pm[2].toLowerCase()],lid};
+ if(!TCG[name]){const id=sets&&sets.by&&sets.by[norm(name)];return id?{serie:"",set:id,lid}:null}
+ let [serie,set]=TCG[name].split("/");
  if(/^TG\d/.test(lid))set+="tg";else if(/^GG\d/.test(lid))set+="gg";else if(/^(sv|me)$/.test(serie)&&/^\d+$/.test(lid))lid=lid.padStart(3,"0");
  return{serie,set,lid}}
-function tcgUrl(x,q){if(x.t!=="c")return "";const r=tcgRef(x);if(!r)return "";
+function tcgUrl(x,q){if(x.t!=="c")return "";const r=tcgRef(x);if(!r||!r.serie)return "";
  const p=r.serie+"/"+r.set,lang=NOIT.test(p)||IMGEN[p+"/"+r.lid]?"en":"it";return `https://assets.tcgdex.net/${lang}/${p}/${encodeURIComponent(r.lid)}/${q||"low"}.webp`}
 let UP={};const UPIMG={},upLoading={};
 function imgFrom(b,q){return /assets\.tcgdex\.net/.test(b)?`${b}/${q}.webp`:b}
@@ -2043,9 +2050,9 @@ ckPhoto.addEventListener("change",async()=>{const f=ckPhoto.files&&ckPhoto.files
 // un coefficiente per epoca porta il prezzo all'italiano, uno per condizione lo porta alla copia reale.
 var COND=["M","NM","EX","GD","LP","PL","P"],COND_L={M:"Mint",NM:"Near Mint",EX:"Excellent",GD:"Good",LP:"Light Played",PL:"Played",P:"Poor"};
 var VAL_ERAS=[["vintage","Wizards ed e-Card","1999–2003",["wotc","neo","ecard"]],["hgss","Diamante e Perla, HeartGold SoulSilver","2008–11",["dp","hgss"]],["xysm","XY e Sole e Luna","2016–19",["xy","sl"]],["moderno","Spada e Scudo, Scarlatto e Violetto, Megaevoluzione","2021–26",["swsh","sv","meg"]]];
-var VCFG0={cond:{M:1,NM:1,EX:.8,GD:.65,LP:.5,PL:.3,P:.15},lang:{vintage:.6,hgss:.65,xysm:.7,moderno:.8}};
+var VCFG0={cond:{M:1,NM:1,EX:.8,GD:.65,LP:.5,PL:.3,P:.15},lang:{vintage:.6,hgss:.65,xysm:.7,moderno:.8},usd:.9};
 var VFAIL=0,VKEY=KEY+"-valore",PKEY=KEY+"-prezzi",VCFG=JSON.parse(JSON.stringify(VCFG0)),VSTORIA={},PR={},VLOAD=null,vref=null;
-const vMerge=c=>({cond:{...VCFG0.cond,...((c||{}).cond||{})},lang:{...VCFG0.lang,...((c||{}).lang||{})}});
+const vMerge=c=>({cond:{...VCFG0.cond,...((c||{}).cond||{})},lang:{...VCFG0.lang,...((c||{}).lang||{})},usd:(c&&c.usd>0)?c.usd:VCFG0.usd});
 try{const c=JSON.parse(localStorage.getItem(VKEY)||"null");if(c){VCFG=vMerge(c.cfg);VSTORIA=c.storia||{}}}catch(e){}
 try{PR=JSON.parse(localStorage.getItem(PKEY)||"{}")||{}}catch(e){PR={}}
 const savePR=()=>{try{localStorage.setItem(PKEY,JSON.stringify(PR))}catch(e){}};
@@ -2055,12 +2062,13 @@ const valEra=x=>{const k=eraOf(x)[0];const e=VAL_ERAS.find(e=>e[3].includes(k));
 function valueOf(x){const m=M(x.id),own=getS(x.id)===2,declared=own&&COND.includes(m.c),cond=declared?m.c:"NM";
  const lang=VCFG.lang[valEra(x)],ck=VCFG.cond[cond],o={own,cond,declared,lang,ck,v:null};
  if(typeof m.v==="number"&&m.v>0)return{...o,v:m.v,src:"tuo"};
- const r=tcgRef(x),p=r&&PR[refId(r)];if(!r)return{...o,src:"slegata"};if(!p)return{...o,src:"attesa"};if(!p.c)return{...o,src:"senza"};
- const rev=/reverse/i.test(x.s),b=rev?(p.c.th||p.c.a30h):(p.c.trend||p.c.avg30||p.c.avg7||p.c.avg||p.c.low);if(!b)return{...o,src:"senza"};
- return{...o,v:Math.round(b*lang*ck*100)/100,base:b,src:"cm",u:p.u}}
+ const r=tcgRef(x,SETS),p=r&&PR[refId(r)];if(!r)return{...o,src:"slegata"};if(!p)return{...o,src:"attesa"};if(!p.c&&!p.usd)return{...o,src:"senza"};
+ const rev=/reverse/i.test(x.s);let b=p.c?(rev?(p.c.th||p.c.a30h):(p.c.trend||p.c.avg30||p.c.avg7||p.c.avg||p.c.low)):0,src="cm";
+ if(!b&&p.usd){b=Math.round(p.usd*VCFG.usd*100)/100;src="tp"}if(!b)return{...o,src:"senza"};
+ return{...o,v:Math.round(b*lang*ck*100)/100,base:b,usd:p.usd,src,u:p.u}}
 const NOVAL={slegata:"Non trovo la carta su TCGdex",attesa:"Prezzo non ancora scaricato",senza:"Cardmarket non ha un prezzo"};
 function valHow(r){if(r.src==="tuo")return"Prezzo scritto da te";if(r.v==null)return NOVAL[r.src]+": puoi scriverlo a mano";
- return`Cardmarket ${eur(r.base)} × italiano ${pct(r.lang)}`+(r.ck!==1?` × ${r.cond} ${pct(r.ck)}`:"")}
+ return(r.src==="tp"?`TCGplayer (USA) ${String(r.usd).replace(".",",")} $ ≈ ${eur(r.base)}`:`Cardmarket ${eur(r.base)}`)+` × italiano ${pct(r.lang)}`+(r.ck!==1?` × ${r.cond} ${pct(r.ck)}`:"")}
 function valTotals(){const own=[],miss=[];all.forEach(x=>{if(x.t==="c")(getS(x.id)===2?own:miss).push(x)});
  const S=a=>a.reduce((s,x)=>s+(valueOf(x).v||0),0);
  return{own,miss,b:S(own),m:S(miss),ord:S(miss.filter(x=>getS(x.id)===1)),undecl:own.filter(x=>!COND.includes(M(x.id).c)),noval:[...own,...miss].filter(x=>valueOf(x).v==null)}}
@@ -2068,14 +2076,16 @@ function valPill(x){if(!VREADY||x.t!=="c"||!isOwnerView())return"";const r=value
 // ---- scaricare i prezzi (6 richieste alla volta, poi restano sul dispositivo per un giorno) ----
 async function tcgPricing(r){const tries=[r.lid];if(/^\d+$/.test(r.lid))[String(+r.lid),r.lid.padStart(3,"0")].forEach(v=>{if(!tries.includes(v))tries.push(v)});
  for(const lid of tries){const res=await fetch(`${TCGAPI}en/cards/${encodeURIComponent(r.set+"-"+lid)}`);if(res.status===404)continue;if(!res.ok)throw new Error("http");return await res.json()}return null}
-function storePrice(id,d){const cm=d&&d.pricing&&d.pricing.cardmarket;
- PR[id]=cm?{t:Date.now(),u:cm.updated||"",c:{trend:cm.trend,avg30:cm.avg30,avg7:cm.avg7,avg:cm.avg,low:cm.low,th:cm["trend-holo"],a30h:cm["avg30-holo"]}}:{t:Date.now(),none:d?"prezzo":"carta"}}
-async function refreshPrices(force){if(VLOAD||!navigator.onLine&&navigator.onLine!==undefined)return renderValore();const need=new Map();
- all.forEach(x=>{if(x.t!=="c")return;const r=tcgRef(x);if(!r)return;const id=refId(r),p=PR[id];if(force||!p||Date.now()-p.t>20*3600e3)need.set(id,r)});
- if(!need.size)return renderValore();const q=[...need.entries()];VLOAD={done:0,tot:q.length,fail:0};renderValore();
+function storePrice(id,d){const pr=d&&d.pricing||{},cm=pr.cardmarket,tp=pr.tcgplayer;let usd=null;
+ if(tp)for(const k of["holofoil","normal","unlimited-holofoil","1st-edition-holofoil","reverse-holofoil"]){const o=tp[k];if(o&&(o.marketPrice>0||o.midPrice>0)){usd=o.marketPrice>0?o.marketPrice:o.midPrice;break}}
+ const ok=cm&&[cm.trend,cm.avg30,cm.avg7,cm.avg,cm.low,cm["trend-holo"]].some(v=>v>0);
+ PR[id]=ok||usd?{t:Date.now(),u:(ok?cm.updated:tp&&tp.updated)||"",c:ok?{trend:cm.trend,avg30:cm.avg30,avg7:cm.avg7,avg:cm.avg,low:cm.low,th:cm["trend-holo"],a30h:cm["avg30-holo"]}:null,usd}:{t:Date.now(),none:d?"prezzo":"carta"}}
+async function refreshPrices(force){if(VLOAD||navigator.onLine===false)return renderValore();VLOAD={done:0,tot:0,fail:0};if(!SETS)try{await loadSets()}catch(e){}const need=new Map();
+ all.forEach(x=>{if(x.t!=="c")return;const r=tcgRef(x,SETS);if(!r)return;const id=refId(r),p=PR[id];if(force||!p||Date.now()-p.t>20*3600e3)need.set(id,r)});
+ if(!need.size){VLOAD=null;return renderValore()}const q=[...need.entries()];VLOAD.tot=q.length;renderValore();
  const work=async()=>{while(q.length){const [id,r]=q.shift();try{storePrice(id,await tcgPricing(r))}catch(e){VLOAD.fail++}VLOAD.done++;if(VLOAD.done%10===0)renderValore()}};
  await Promise.all(Array.from({length:6},work));const f=VLOAD.fail;VLOAD=null;savePR();valSnap();VFAIL=f;renderValore();renderLists()}
-async function ensurePrice(x){const r=tcgRef(x);if(!r||PR[refId(r)])return;try{storePrice(refId(r),await tcgPricing(r));savePR()}catch(e){}}
+async function ensurePrice(x){const r=tcgRef(x,SETS);if(!r||PR[refId(r)])return;try{storePrice(refId(r),await tcgPricing(r));savePR()}catch(e){}}
 // ---- impostazioni e storico: privato/valore (solo Leo) ----
 let vSaveT=0;
 function saveVal(){try{localStorage.setItem(VKEY,JSON.stringify({cfg:VCFG,storia:VSTORIA}))}catch(e){}clearTimeout(vSaveT);vSaveT=setTimeout(()=>{if(vref)vref.set({cfg:VCFG,storia:VSTORIA,updatedAt:Date.now()}).catch(()=>{})},1500)}
@@ -2123,10 +2133,11 @@ function renderValore(){const el=document.getElementById("v-valore");if(!el||!VR
   <label class="vl-sort">Ordina <select id="vl-sort"><option value="val"${VW.sort==="val"?" selected":""}>per valore</option><option value="page"${VW.sort==="page"?" selected":""}>per pagina</option></select></label></div></div>
  <div class="vl-list">${rows.length?rows.map(vlRow).join(""):`<div class="empty">${VW.only?"Nessuna carta con questo filtro.":"Nessuna carta qui."}</div>`}</div>
  <details class="vl-howto"><summary>Come stimo il valore</summary>
-  <p>Parto dalla <b>tendenza Cardmarket</b> in euro (la media delle vendite recenti), che TCGdex aggiorna ogni giorno; se manca uso la media degli ultimi 30 giorni. Cardmarket non dà un prezzo per lingua: il dato mescola tutte le lingue, e le italiane di solito si vendono un po' meno, tanto più quanto la carta è vecchia. Per questo applico un coefficiente per epoca, poi uno per la condizione (la tendenza vale per copie Near Mint).</p>
+  <p>Parto dalla <b>tendenza Cardmarket</b> in euro (la media delle vendite recenti), che TCGdex aggiorna ogni giorno; se manca uso la media degli ultimi 30 giorni, e se Cardmarket non ha dati il prezzo TCGplayer (mercato USA) convertito in euro. Cardmarket non dà un prezzo per lingua: il dato mescola tutte le lingue, e le italiane di solito si vendono un po' meno, tanto più quanto la carta è vecchia. Per questo applico un coefficiente per epoca, poi uno per la condizione (la tendenza vale per copie Near Mint).</p>
   <p>È una stima: per le carte che contano, guarda su Cardmarket con il filtro Italiano e scrivi il prezzo a mano, che vince sempre.</p>
   <div class="vl-cfg"><fieldset><legend>Italiano rispetto al prezzo Cardmarket</legend>${VAL_ERAS.map(([k,l,y])=>`<label><span>${l} <small>${y}</small></span><span class="vl-in"><input type="number" min="5" max="150" step="5" inputmode="numeric" data-vl="${k}" value="${Math.round(VCFG.lang[k]*100)}"> %</span></label>`).join("")}</fieldset>
-  <fieldset><legend>Condizione rispetto a Near Mint</legend>${COND.map(c=>`<label><span>${c} <small>${COND_L[c]}</small></span><span class="vl-in"><input type="number" min="0" max="150" step="5" inputmode="numeric" data-vcf="${c}" value="${Math.round(VCFG.cond[c]*100)}"> %</span></label>`).join("")}</fieldset></div>
+  <fieldset><legend>Condizione rispetto a Near Mint</legend>${COND.map(c=>`<label><span>${c} <small>${COND_L[c]}</small></span><span class="vl-in"><input type="number" min="0" max="150" step="5" inputmode="numeric" data-vcf="${c}" value="${Math.round(VCFG.cond[c]*100)}"> %</span></label>`).join("")}</fieldset>
+  <fieldset><legend>Ripiego TCGplayer</legend><label><span>Cambio dollaro → euro <small>se Cardmarket non ha un prezzo, uso TCGplayer (USA)</small></span><span class="vl-in"><input type="number" min="0.5" max="1.5" step="0.01" inputmode="decimal" data-vusd value="${VCFG.usd}"> €/$</span></label></fieldset></div>
   <button class="linkbtn" id="vl-reset">Rimetti i valori consigliati</button></details>`}
 const VEL=document.getElementById("v-valore");
 VEL.addEventListener("click",e=>{const t=e.target.closest("button,[data-vm]");if(!t)return;
@@ -2146,6 +2157,7 @@ VEL.addEventListener("change",e=>{const t=e.target;
  if(t.dataset.vc!==undefined&&t.dataset.vc){setMeta(t.dataset.vc,{c:t.value});valChanged();t.classList.toggle("undecl",!t.value);return}
  if(t.id==="vl-sort"){VW.sort=t.value;return renderValore()}
  const v=Math.max(0,Math.min(150,parseFloat(t.value)||0))/100;
+ if(t.dataset.vusd!==undefined){const u=parseFloat(String(t.value).replace(",","."));if(u>0){VCFG.usd=Math.round(u*100)/100;saveVal();valChanged()}return}
  if(t.dataset.vl){VCFG.lang[t.dataset.vl]=v;saveVal();valChanged()}if(t.dataset.vcf){VCFG.cond[t.dataset.vcf]=v;saveVal();valChanged()}});
 var VREADY=true;renderLists();if(location.hash==="#valore"&&isOwnerView())valShow();
 render();
