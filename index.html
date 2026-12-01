@@ -376,6 +376,7 @@ code{font-family:var(--f-mono);font-size:.92em;background:var(--bg);border:1px s
  .notes{margin-top:32px}
  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:4;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(10,20,14,.08);
   padding:4px max(6px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
+ body.owner .tabbar{grid-template-columns:repeat(6,minmax(0,1fr))}
  .tabbar button{position:relative;border:0;background:none;display:grid;justify-items:center;gap:3px;padding:6px 2px 5px;font-size:11px;font-weight:700;color:var(--muted);cursor:pointer;min-height:54px;-webkit-tap-highlight-color:transparent}
  .tabbar .ic{display:grid;place-items:center;width:52px;height:28px;border-radius:99px;transition:background .15s ease}
  .tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -480,6 +481,54 @@ code{font-family:var(--f-mono);font-size:.92em;background:var(--bg);border:1px s
 .sheet.login{gap:12px}
 .sheet.login h4{font-family:var(--f-display);font-size:22px;margin:0}
 /* Ruoli: proprietario e amici */
+/* ---- Valore del binder ---- */
+.pill.est{background:transparent;border:1px solid var(--gold);color:var(--ink);font-family:var(--f-mono)}
+.pill.warnp{background:#f3d2c8;color:#6b1f0e;font-family:var(--f-mono)}
+.cond7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cond7 button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 0;min-height:38px;font:inherit;font-size:13px;font-weight:700;font-family:var(--f-mono);cursor:pointer}
+.cond7 button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1a1408}
+.sh-val{display:grid;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.sh-val-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;color:var(--muted)}
+.sh-val-h b{font-family:var(--f-mono);font-size:16px;color:var(--ink)}
+.sh-val p{margin:0;font-size:12.5px;color:var(--muted)}
+#cc-cond-f{margin-top:4px}
+.vl-hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 10px}
+.vl-k{display:grid;gap:2px;padding:14px 16px;border-radius:14px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);min-width:0}
+.vl-k.own{border-top:4px solid var(--own)}.vl-k.miss{border-top:4px solid var(--gold)}
+.vl-k span{font-size:13px;color:var(--muted)}
+.vl-k b{font-family:var(--f-display);font-size:clamp(26px,6vw,38px);line-height:1.1;font-variant-numeric:tabular-nums}
+.vl-k small{font-size:12.5px;color:var(--muted)}
+.vl-d.up{color:var(--own)}.vl-d.dn{color:#a0402a}
+.vl-prog{height:8px;border-radius:99px;background:var(--gold-soft);overflow:hidden}.vl-prog i{display:block;height:100%;background:var(--own);border-radius:99px}
+.vl-cap{margin:6px 0 2px;font-size:13.5px}.vl-src{margin:0 0 12px;font-size:12.5px;color:var(--muted)}
+.vl-todo{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;background:var(--gold-soft);font-size:13.5px;margin-bottom:12px}
+.vl-todo>span:last-child{display:flex;gap:6px;flex-wrap:wrap}
+.vl-bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0;display:grid;gap:8px}
+.vl-tabs{grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+.vl-filt{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.vl-filt .chip{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:5px 11px;cursor:pointer}
+.vl-filt .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vl-sort{margin-left:auto;font-size:12.5px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.vl-sort select,.vl-cond{font:inherit;font-size:13px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 6px}
+.vl-cond{font-family:var(--f-mono);font-weight:700;width:64px}.vl-cond.undecl{border-style:dashed;color:var(--muted);font-weight:400}
+.vl-list{display:grid;gap:6px}
+.vl-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.vl-row.nov{border-style:dashed}
+.vl-th{all:unset;cursor:pointer;width:44px;aspect-ratio:63/88;border-radius:4px;overflow:hidden;display:block;background:var(--print)}
+.vl-th img,.vl-th svg{width:100%;height:100%;object-fit:cover;display:block}
+.vl-txt{min-width:0;display:grid;gap:1px}.vl-txt b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vl-txt small{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.vl-how{font-size:11.5px!important}
+.vl-side{display:grid;justify-items:end;gap:3px}
+.vl-v{font-family:var(--f-mono);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.vl-man{font-size:11.5px}.vl-mi{width:80px;font:inherit;font-size:16px;text-align:right;padding:4px 6px;border:1px solid var(--gold);border-radius:8px;background:var(--bg);color:var(--ink)}
+.vl-howto{margin-top:18px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-size:13.5px}
+.vl-howto summary{cursor:pointer;font-weight:700}.vl-howto p{max-width:68ch;color:var(--muted)}
+.vl-cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.vl-cfg fieldset{border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:grid;gap:6px;min-width:0}
+.vl-cfg legend{font-size:12.5px;font-weight:700;padding:0 4px}
+.vl-cfg label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
+.vl-cfg small{color:var(--muted)}.vl-in{white-space:nowrap}.vl-in input{width:62px;font:inherit;font-size:16px;text-align:right;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+@media (max-width:520px){.vl-hero{grid-template-columns:minmax(0,1fr)}.vl-row{grid-template-columns:40px minmax(0,1fr) auto;padding:8px}.vl-th{width:40px}}
 body.booting .owner-only,body.booting .viewer-only{display:none!important}
 body.viewer .owner-only{display:none!important}
 body.owner .viewer-only{display:none!important}
@@ -674,6 +723,7 @@ html,body{overflow-x:clip}
     <button id="tab-stampe" class="owner-only" role="tab" data-view="mancolista-stampe">Mancolista stampe<span id="n-stampe"></span></button>
     <button id="tab-offer" class="viewer-only" role="tab" data-view="ce-lho">Le carte che hai<span id="n-offer"></span></button>
     <button id="tab-sugg" class="viewer-only" role="tab" data-view="suggerisci">Suggerisci una modifica</button>
+    <button id="tab-valore" class="owner-only" role="tab" data-view="valore">Valore</button>
     <button id="tab-prop" class="owner-only" role="tab" data-view="proposte">Proposte degli amici<span id="n-prop"></span></button>
   </nav>
   <div id="v-binder">
@@ -749,6 +799,7 @@ html,body{overflow-x:clip}
   <section id="v-sugg" class="wl" hidden></section>
   <section id="v-prop" class="wl" hidden></section>
   <section id="v-diario" class="wl" hidden></section>
+  <section id="v-valore" class="wl" hidden></section>
   <textarea id="copy-area" aria-hidden="true" tabindex="-1"></textarea>
 </main>
 
@@ -759,6 +810,7 @@ html,body{overflow-x:clip}
   <button class="owner-only" data-view="mancolista-stampe" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3.5h10V9"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/></svg></span>Stampe<span class="cnt" id="n-stampe-m"></span></button>
   <button class="viewer-only" data-view="ce-lho" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>Ce l'ho<span class="cnt" id="n-offer-m"></span></button>
   <button class="viewer-only" data-view="suggerisci" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg></span>Suggerisci</button>
+  <button class="owner-only" data-view="valore" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 6.5A7 7 0 1 0 17.5 17.5"/><path d="M4 10.5h9M4 13.5h9"/></svg></span>Valore</button>
   <button class="owner-only" data-view="proposte" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span>Proposte<span class="cnt" id="n-prop-m"></span></button>
 </nav>
 <div class="toast owner-only" id="toast" role="status" hidden></div>
@@ -794,6 +846,7 @@ html,body{overflow-x:clip}
     <button id="st1" data-v="1">Ordinata</button>
     <button id="st2" data-v="2">Nel binder</button>
   </div>
+  <div class="sh-val owner-only" id="sh-val" hidden><div class="sh-val-h"><span id="sh-cond-l">Condizione</span><b id="sh-val-v"></b></div><div class="cond7" id="sh-cond" role="group" aria-label="Condizione della carta"><button type="button" data-c="M" title="Mint">M</button><button type="button" data-c="NM" title="Near Mint">NM</button><button type="button" data-c="EX" title="Excellent">EX</button><button type="button" data-c="GD" title="Good">GD</button><button type="button" data-c="LP" title="Light Played">LP</button><button type="button" data-c="PL" title="Played">PL</button><button type="button" data-c="P" title="Poor">P</button></div><p id="sh-val-t"></p></div>
   <div class="sh-chg owner-only" id="sh-chg" hidden></div>
   <div class="sh-own-acts owner-only"><button class="btn" id="sh-change">Cambia carta</button><label class="btn" id="sh-up-l">Carica immagine<input type="file" id="sh-up" accept="image/*" class="sr"></label><button class="btn" id="sh-pick">Cerca un'altra immagine</button><button class="btn" id="sh-swap">Scambia con un'altra tasca</button><button class="linkbtn" id="sh-up-del" hidden>Togli l'immagine scelta</button></div>
   <div class="pk-panel owner-only" id="pk-panel" hidden><p class="cc-was">Scegli l'immagine da mostrare per questa tasca. La carta resta la stessa.</p>
@@ -817,6 +870,7 @@ html,body{overflow-x:clip}
    <label class="sg-field"><span class="sg-lbl">Nota <span class="sg-hint">(facoltativa)</span></span><textarea id="cc-note" maxlength="300"></textarea></label>
    <div class="cc-flags" id="cc-flags"><label><input type="checkbox" id="cc-arita"> Illustrata da Arita</label><label><input type="checkbox" id="cc-pers"> Carta personaggio</label></div>
    <fieldset><legend id="cc-st-l">Stato della nuova carta</legend><div class="seg" id="cc-st" role="group"><button type="button" data-v="0">Da trovare</button><button type="button" data-v="1">Ordinata</button><button type="button" data-v="2">Nel binder</button></div></fieldset>
+   <fieldset id="cc-cond-f" hidden><legend>Condizione della nuova carta</legend><div class="cond7" id="cc-cond" role="group" aria-label="Condizione della nuova carta"><button type="button" data-c="M" title="Mint">M</button><button type="button" data-c="NM" title="Near Mint">NM</button><button type="button" data-c="EX" title="Excellent">EX</button><button type="button" data-c="GD" title="Good">GD</button><button type="button" data-c="LP" title="Light Played">LP</button><button type="button" data-c="PL" title="Played">PL</button><button type="button" data-c="P" title="Poor">P</button></div></fieldset>
    <div class="sg-warn" id="cc-warn" aria-live="polite"></div>
    <div class="sg-acts"><button class="btn primary" type="submit">Salva il cambio</button><button class="btn" type="button" id="cc-cancel">Annulla</button><span class="sg-hint" id="cc-err" role="alert"></span></div>
   </form>
@@ -898,8 +952,15 @@ applyMods();
 // ---- Immagini: caricate da Leo (Firestore) > carta vera da TCGdex (italiano se c'è) > illustrazione dell'app ----
 const TCG={"Fossil":"base/base3","Neo Genesis":"neo/neo1","Neo Discovery":"neo/neo2","Neo Revelation":"neo/neo3","Neo Destiny":"neo/neo4","Expedition":"ecard/ecard1","Aquapolis":"ecard/ecard2","Legends Awakened":"dp/dp6","HeartGold SoulSilver":"hgss/hgss1","Unleashed":"hgss/hgss2","Undaunted":"hgss/hgss3","Triumphant":"hgss/hgss4","Call of Legends":"col/col1","XY Promo":"xy/xyp","Lost Thunder":"sm/sm8","Team Up":"sm/sm9","Dragon Majesty":"sm/sm7.5","Unbroken Bonds":"sm/sm10","Cosmic Eclipse":"sm/sm12","Battle Styles":"swsh/swsh5","Brilliant Stars":"swsh/swsh9","Astral Radiance":"swsh/swsh10","Lost Origin":"swsh/swsh11","Silver Tempest":"swsh/swsh12","Crown Zenith":"swsh/swsh12.5","Paldea Evolved":"sv/sv02","Obsidian Flames":"sv/sv03","Paradox Rift":"sv/sv04","Temporal Forces":"sv/sv05","Shrouded Fable":"sv/sv06.5","Stellar Crown":"sv/sv07","Surging Sparks":"sv/sv08","Journey Together":"sv/sv09","Destined Rivals":"sv/sv10","Mega Evolution":"me/me01","Ascended Heroes":"me/me02.5","30th Celebration":"me/30th"};
 const NOIT=/^(base|neo|ecard)\//;let IMGEN={};try{IMGEN=JSON.parse(localStorage.getItem(KEY+"-imgen")||"{}")||{}}catch(e){}
-function tcgUrl(x,q){if(x.t!=="c")return "";const [main]=x.s.split(" · ");const m=main.match(/^(.*?)\s+(\S*\d\S*|ONE)$/);if(!m||!TCG[m[1]])return "";
- const id=m[2].split("/")[0],p=TCG[m[1]],lang=NOIT.test(p)||IMGEN[p+"/"+id]?"en":"it";return `https://assets.tcgdex.net/${lang}/${p}/${encodeURIComponent(id)}/${q||"low"}.webp`}
+// riferimento TCGdex di una carta: serie, set e numero come li usa TCGdex
+function tcgRef(x){if(!x||x.t!=="c")return null;
+ const im=x.img&&x.img.match(/assets\.tcgdex\.net\/[a-z]+\/([^/]+)\/([^/]+)\/([^/?#]+)/);if(im)return{serie:im[1],set:im[2],lid:decodeURIComponent(im[3]).replace(/\/(low|high)\.webp$/,"")};
+ const [main]=x.s.split(" · ");const m=main.match(/^(.*?)\s+(\S*\d\S*|ONE)$/);if(!m||!TCG[m[1]])return null;
+ let [serie,set]=TCG[m[1]].split("/"),lid=m[2].split("/")[0];
+ if(/^TG\d/.test(lid))set+="tg";else if(/^GG\d/.test(lid))set+="gg";else if(/^(sv|me)$/.test(serie)&&/^\d+$/.test(lid))lid=lid.padStart(3,"0");
+ return{serie,set,lid}}
+function tcgUrl(x,q){if(x.t!=="c")return "";const r=tcgRef(x);if(!r)return "";
+ const p=r.serie+"/"+r.set,lang=NOIT.test(p)||IMGEN[p+"/"+r.lid]?"en":"it";return `https://assets.tcgdex.net/${lang}/${p}/${encodeURIComponent(r.lid)}/${q||"low"}.webp`}
 let UP={};const UPIMG={},upLoading={};
 function imgFrom(b,q){return /assets\.tcgdex\.net/.test(b)?`${b}/${q}.webp`:b}
 const upUrl=v=>typeof v==="string"&&v.startsWith("url:")?v.slice(4):"";
@@ -1047,7 +1108,7 @@ function open(x){endEdit();endUp();endSwap();endPick();cur=x;
  document.getElementById("sh-tags").innerHTML=x.f.filter(f=>TAGL[f]).map(f=>`<span class="tag ${f}">${TAGL[f]}</span>`).join("");
  const shArt=document.getElementById("sh-art"),shLink=document.getElementById("sh-link");
  if(x.t==="p"){shArt.innerHTML=art(x);shArt.hidden=false;shLink.hidden=true}else{shArt.hidden=true;shArt.innerHTML="";shLink.hidden=false;shLink.href=cardLink(x)}
- paintSheetViewer();
+ paintSheetViewer();paintSheetVal();
  setSeg();sheet.hidden=false;scrim.hidden=false;(isOwnerView()?document.getElementById("st"+getS(x.id)):document.getElementById("sh-close")).focus()}
 function paintSheetOwner(){if(!cur)return;const x=cur,box=document.getElementById("sh-chg");
  document.getElementById("sh-change").textContent=x.t==="p"?"Cambia stampa":"Cambia carta";
@@ -1067,7 +1128,7 @@ function paintSheetViewer(){if(!cur)return;paintSheetOwner();paintSheetImg();con
  const g=document.getElementById("sh-props-go");if(g)g.onclick=()=>{sheet.hidden=true;scrim.hidden=true;goView("proposte");window.scrollTo(0,0)}}
 function setSeg(){[...document.querySelectorAll("#sh-seg button")].forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===getS(cur.id)))}
 function close(){endEdit();endUp();endSwap();endPick();sheet.hidden=true;scrim.hidden=true;if(cur){const s=document.getElementById("slot-"+cur.id);s&&s.focus()}}
-document.querySelectorAll("#sh-seg button").forEach(b=>b.onclick=()=>{setSlot(cur.id,+b.dataset.v);setSeg()});
+document.querySelectorAll("#sh-seg button").forEach(b=>b.onclick=()=>{setSlot(cur.id,+b.dataset.v);setSeg();paintSheetVal()});
 document.getElementById("sh-offer").onclick=()=>{if(!cur)return;toggleOffer(cur.id);paintSheetViewer()};
 document.getElementById("sh-comment").onclick=()=>{const x=cur;if(!x)return;sheet.hidden=true;scrim.hidden=true;const el=document.getElementById("slot-"+x.id);commentOn(el,document.getElementById("sh-comment"))};
 document.getElementById("sh-wl").onclick=()=>{const x=cur;sheet.hidden=true;scrim.hidden=true;showInList(x)};
@@ -1185,7 +1246,7 @@ const eur=v=>(Math.round(v*100)/100).toLocaleString("it-IT",{minimumFractionDigi
 
 function cardRow(x,p){const st=getS(x.id),m=M(x.id),isOpen=WL.carte.open.has(x.id),en=enName(x.n);
  const sub=[ui.group==="set"?"":setIt(p.set),p.variant,en!==itName(x.n)?"EN: "+en:""].filter(Boolean).join(" · ");
- const pills=(m.max?`<span class="pill max">max ${eur(m.max)}</span>`:"")+(st===2?'<span class="pill own">in collezione</span>':st===1?'<span class="pill ord">ordinata</span>':"")+(x.f.includes("ita")||NO_IT[p.set]?`<span class="tag ita">${NO_IT[p.set]?"solo inglese":"verifica ITA"}</span>`:"")+`<span class="pill pg">${posLabel(x)}</span>`;
+ const pills=valPill(x)+(m.max?`<span class="pill max">max ${eur(m.max)}</span>`:"")+(st===2?'<span class="pill own">in collezione</span>':st===1?'<span class="pill ord">ordinata</span>':"")+(x.f.includes("ita")||NO_IT[p.set]?`<span class="tag ita">${NO_IT[p.set]?"solo inglese":"verifica ITA"}</span>`:"")+`<span class="pill pg">${posLabel(x)}</span>`;
  let det="";
  if(isOpen){const L=links(x);
   det=`<div class="det" id="det-${x.id}">
@@ -1346,13 +1407,13 @@ function flashBtn(btn,t){const o=btn.textContent;btn.textContent=t;setTimeout(()
 function copyText(btn,txt){const o=btn.textContent;const done=()=>{btn.textContent="Copiato";setTimeout(()=>btn.textContent=o,1600)};
  const fallback=()=>{const ta=document.getElementById("copy-area");ta.value=txt;ta.select();try{document.execCommand("copy")?done():btn.textContent="Seleziona e copia"}catch(e){btn.textContent="Seleziona e copia"}};
  try{navigator.clipboard.writeText(txt).then(done,fallback)}catch(e){fallback()}}
-const VIEWS={"diario":"v-diario","binder":"v-binder","controlla":"v-check","mancolista-carte":"v-carte","mancolista-stampe":"v-stampe","ce-lho":"v-offer","suggerisci":"v-sugg","proposte":"v-prop"};
-const ROLE_VIEWS={owner:["diario","binder","controlla","mancolista-carte","mancolista-stampe","proposte"],viewer:["diario","binder","controlla","mancolista-carte","ce-lho","suggerisci"]};
+const VIEWS={"diario":"v-diario","binder":"v-binder","controlla":"v-check","mancolista-carte":"v-carte","mancolista-stampe":"v-stampe","ce-lho":"v-offer","suggerisci":"v-sugg","proposte":"v-prop","valore":"v-valore"};
+const ROLE_VIEWS={owner:["diario","binder","controlla","mancolista-carte","mancolista-stampe","valore","proposte"],viewer:["diario","binder","controlla","mancolista-carte","ce-lho","suggerisci"]};
 function showView(){let v=VIEWS[location.hash.slice(1)]?location.hash.slice(1):"binder";if(ROLE!=="pending"&&!ROLE_VIEWS[isOwnerView()?"owner":"viewer"].includes(v))v="binder";
  Object.entries(VIEWS).forEach(([k,id])=>{document.getElementById(id).hidden=k!==v});
  document.querySelectorAll(".views button,.tabbar button").forEach(b=>b.setAttribute("aria-selected",b.dataset.view===v));
  try{if(ROLE!=="pending"&&!PREVIEW)localStorage.setItem(KEY+"-view",v)}catch(e){}
- wake(isOwnerView()&&v==="mancolista-carte"&&ui.mode==="fiera")}
+ wake(isOwnerView()&&v==="mancolista-carte"&&ui.mode==="fiera");if(v==="valore"&&isOwnerView()&&typeof valShow==="function")valShow()}
 function goView(v){if(v==="binder")history.replaceState(null,"",location.pathname+location.search);else if(location.hash!=="#"+v)location.hash=v;showView()}
 document.querySelectorAll(".views button,.tabbar button").forEach(b=>b.onclick=()=>{goView(b.dataset.view);window.scrollTo(0,0);if(b.dataset.view==="controlla"){ckRun();ckQ.focus()}});
 window.addEventListener("hashchange",showView);
@@ -1552,8 +1613,10 @@ function ccLabels(){const p=ccType()==="p";
  document.getElementById("cc-s-h").textContent=p?"Facoltativa.":"Il set in inglese o in italiano, poi il numero. Per una variante aggiungi « · holo», « · Full Art»…";
  document.getElementById("cc-flags").hidden=p;document.getElementById("cc-st-l").textContent=p?"Stato della nuova stampa":"Stato della nuova carta";
  const L=p?["Da fare","Ordinata","Nel binder"]:["Da trovare","Ordinata","Nel binder"];[...document.querySelectorAll("#cc-st button")].forEach((b,i)=>b.textContent=L[i]);ccWarn()}
-function ccSeg(){[...document.querySelectorAll("#cc-st button")].forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===ccSt))}
-function startEdit(x,opt={}){if(!isOwnerView())return;ccSlot=x.id;ccProp=opt.prop||null;ccSt=0;
+let ccCond="NM";
+function ccSeg(){[...document.querySelectorAll("#cc-st button")].forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===ccSt));document.getElementById("cc-cond-f").hidden=ccSt!==2;[...document.querySelectorAll("#cc-cond button")].forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===ccCond))}
+document.querySelectorAll("#cc-cond button").forEach(b=>b.onclick=()=>{ccCond=b.dataset.c;ccSeg()});
+function startEdit(x,opt={}){if(!isOwnerView())return;ccSlot=x.id;ccProp=opt.prop||null;ccSt=0;ccCond="NM";
  document.getElementById("cc-was").innerHTML=`Adesso in questa tasca c'è <b>${esc(itName(x.n))}</b> · ${esc(x.s)} (${x.t==="p"?(getS(x.id)===2?"stampata, nel binder":"stampa da fare"):(getS(x.id)===2?"nel binder":getS(x.id)===1?"ordinata":"da trovare")}).`;
  const ref=document.getElementById("cc-ref");ref.hidden=!opt.ref;ref.textContent=opt.ref?"Proposta dell'amico: "+opt.ref:"";
  const g=opt.guess||{};ccForm.querySelector(`input[name="cct"][value="${opt.t||x.t}"]`).checked=true;
@@ -1594,7 +1657,7 @@ ccForm.addEventListener("submit",e=>{e.preventDefault();const x=byId[ccSlot];if(
  const f=(BASE[x.id].f||[]).filter(k=>k==="anchor");if(t==="c"){if(document.getElementById("cc-arita").checked)f.push("arita");if(document.getElementById("cc-pers").checked)f.push("pers")}
  const prop=ccProp;const card={t,n,s,note:clean(document.getElementById("cc-note").value).slice(0,300),f};if(t==="c"&&ccPick){card.img=ccPick.img;if(ccPick.en)card.en=ccPick.en}
  const B=BASE[x.id];if(B.t===t&&B.n===n&&B.s===s&&!card.img){const had=MODS[x.id]&&MODS[x.id].n;endEdit();if(had)undoMod(x.id);open(byId[x.id]);flashBtn(document.getElementById("sh-change"),"È la carta originale");return}const keep=MODS[x.id]&&MODS[x.id].consiglio;
- if(prop&&PROPS[prop]&&PROPS[prop].from)card.consiglio=PROPS[prop].from.slice(0,40);else if(keep&&!prop)card.consiglio=keep;saveMod(x.id,card,ccSt);
+ if(prop&&PROPS[prop]&&PROPS[prop].from)card.consiglio=PROPS[prop].from.slice(0,40);else if(keep&&!prop)card.consiglio=keep;saveMod(x.id,card,ccSt);setMeta(x.id,{c:ccSt===2?ccCond:"",v:null});
  if(prop&&PROPS[prop])setProp(prop,{...PROPS[prop],status:"fatta"});
  endEdit();open(byId[x.id]);flashBtn(document.getElementById("sh-change"),"Cambio salvato")});
 function saveMod(id,card,st){if(!isOwnerView())return;const prev=MODS[id]&&MODS[id].n?MODS[id]:null;
@@ -1975,6 +2038,116 @@ ckPhoto.addEventListener("change",async()=>{const f=ckPhoto.files&&ckPhoto.files
   ckStatus.textContent=`Letto dalla foto: «${ckQ.value}».${!r.num?" Il numero non si legge: guardalo in basso e aggiungilo qui sopra.":!r.name?" Il nome non si legge, ho cercato solo il numero.":""} Se ho letto male, correggi qui sopra.`+(r.lang==="en"?" Sembra una carta in inglese: il binder la vuole in italiano.":"")}
  catch(e){ckStatus.textContent=navigator.onLine===false?"Per la prima lettura da foto serve la connessione: dopo funziona anche senza.":"Lettura non riuscita: riprova o scrivi il numero qui sopra."}
  finally{ocrMsg=null;ckPhotoL.classList.remove("busy");lbl.textContent="Fotografa la carta"}});
+// ================= Valore del binder (solo Leo) =================
+// Prezzi: tendenza Cardmarket in euro, presa ogni giorno da TCGdex. Cardmarket non separa le lingue:
+// un coefficiente per epoca porta il prezzo all'italiano, uno per condizione lo porta alla copia reale.
+var COND=["M","NM","EX","GD","LP","PL","P"],COND_L={M:"Mint",NM:"Near Mint",EX:"Excellent",GD:"Good",LP:"Light Played",PL:"Played",P:"Poor"};
+var VAL_ERAS=[["vintage","Wizards ed e-Card","1999–2003",["wotc","neo","ecard"]],["hgss","Diamante e Perla, HeartGold SoulSilver","2008–11",["dp","hgss"]],["xysm","XY e Sole e Luna","2016–19",["xy","sl"]],["moderno","Spada e Scudo, Scarlatto e Violetto, Megaevoluzione","2021–26",["swsh","sv","meg"]]];
+var VCFG0={cond:{M:1,NM:1,EX:.8,GD:.65,LP:.5,PL:.3,P:.15},lang:{vintage:.6,hgss:.65,xysm:.7,moderno:.8}};
+var VFAIL=0,VKEY=KEY+"-valore",PKEY=KEY+"-prezzi",VCFG=JSON.parse(JSON.stringify(VCFG0)),VSTORIA={},PR={},VLOAD=null,vref=null;
+const vMerge=c=>({cond:{...VCFG0.cond,...((c||{}).cond||{})},lang:{...VCFG0.lang,...((c||{}).lang||{})}});
+try{const c=JSON.parse(localStorage.getItem(VKEY)||"null");if(c){VCFG=vMerge(c.cfg);VSTORIA=c.storia||{}}}catch(e){}
+try{PR=JSON.parse(localStorage.getItem(PKEY)||"{}")||{}}catch(e){PR={}}
+const savePR=()=>{try{localStorage.setItem(PKEY,JSON.stringify(PR))}catch(e){}};
+const pct=v=>Math.round(v*100)+"%",eur0=v=>Math.round(v).toLocaleString("it-IT")+" €";
+const refId=r=>r?r.set+"-"+r.lid:"";
+const valEra=x=>{const k=eraOf(x)[0];const e=VAL_ERAS.find(e=>e[3].includes(k));return e?e[0]:"moderno"};
+function valueOf(x){const m=M(x.id),own=getS(x.id)===2,declared=own&&COND.includes(m.c),cond=declared?m.c:"NM";
+ const lang=VCFG.lang[valEra(x)],ck=VCFG.cond[cond],o={own,cond,declared,lang,ck,v:null};
+ if(typeof m.v==="number"&&m.v>0)return{...o,v:m.v,src:"tuo"};
+ const r=tcgRef(x),p=r&&PR[refId(r)];if(!r)return{...o,src:"slegata"};if(!p)return{...o,src:"attesa"};if(!p.c)return{...o,src:"senza"};
+ const rev=/reverse/i.test(x.s),b=rev?(p.c.th||p.c.a30h):(p.c.trend||p.c.avg30||p.c.avg7||p.c.avg||p.c.low);if(!b)return{...o,src:"senza"};
+ return{...o,v:Math.round(b*lang*ck*100)/100,base:b,src:"cm",u:p.u}}
+const NOVAL={slegata:"Non trovo la carta su TCGdex",attesa:"Prezzo non ancora scaricato",senza:"Cardmarket non ha un prezzo"};
+function valHow(r){if(r.src==="tuo")return"Prezzo scritto da te";if(r.v==null)return NOVAL[r.src]+": puoi scriverlo a mano";
+ return`Cardmarket ${eur(r.base)} × italiano ${pct(r.lang)}`+(r.ck!==1?` × ${r.cond} ${pct(r.ck)}`:"")}
+function valTotals(){const own=[],miss=[];all.forEach(x=>{if(x.t==="c")(getS(x.id)===2?own:miss).push(x)});
+ const S=a=>a.reduce((s,x)=>s+(valueOf(x).v||0),0);
+ return{own,miss,b:S(own),m:S(miss),ord:S(miss.filter(x=>getS(x.id)===1)),undecl:own.filter(x=>!COND.includes(M(x.id).c)),noval:[...own,...miss].filter(x=>valueOf(x).v==null)}}
+function valPill(x){if(!VREADY||x.t!=="c"||!isOwnerView())return"";const r=valueOf(x);return r.v==null?"":`<span class="pill est" title="${esc(valHow(r))}">≈ ${eur(r.v)}</span>`}
+// ---- scaricare i prezzi (6 richieste alla volta, poi restano sul dispositivo per un giorno) ----
+async function tcgPricing(r){const tries=[r.lid];if(/^\d+$/.test(r.lid))[String(+r.lid),r.lid.padStart(3,"0")].forEach(v=>{if(!tries.includes(v))tries.push(v)});
+ for(const lid of tries){const res=await fetch(`${TCGAPI}en/cards/${encodeURIComponent(r.set+"-"+lid)}`);if(res.status===404)continue;if(!res.ok)throw new Error("http");return await res.json()}return null}
+function storePrice(id,d){const cm=d&&d.pricing&&d.pricing.cardmarket;
+ PR[id]=cm?{t:Date.now(),u:cm.updated||"",c:{trend:cm.trend,avg30:cm.avg30,avg7:cm.avg7,avg:cm.avg,low:cm.low,th:cm["trend-holo"],a30h:cm["avg30-holo"]}}:{t:Date.now(),none:d?"prezzo":"carta"}}
+async function refreshPrices(force){if(VLOAD||!navigator.onLine&&navigator.onLine!==undefined)return renderValore();const need=new Map();
+ all.forEach(x=>{if(x.t!=="c")return;const r=tcgRef(x);if(!r)return;const id=refId(r),p=PR[id];if(force||!p||Date.now()-p.t>20*3600e3)need.set(id,r)});
+ if(!need.size)return renderValore();const q=[...need.entries()];VLOAD={done:0,tot:q.length,fail:0};renderValore();
+ const work=async()=>{while(q.length){const [id,r]=q.shift();try{storePrice(id,await tcgPricing(r))}catch(e){VLOAD.fail++}VLOAD.done++;if(VLOAD.done%10===0)renderValore()}};
+ await Promise.all(Array.from({length:6},work));const f=VLOAD.fail;VLOAD=null;savePR();valSnap();VFAIL=f;renderValore();renderLists()}
+async function ensurePrice(x){const r=tcgRef(x);if(!r||PR[refId(r)])return;try{storePrice(refId(r),await tcgPricing(r));savePR()}catch(e){}}
+// ---- impostazioni e storico: privato/valore (solo Leo) ----
+let vSaveT=0;
+function saveVal(){try{localStorage.setItem(VKEY,JSON.stringify({cfg:VCFG,storia:VSTORIA}))}catch(e){}clearTimeout(vSaveT);vSaveT=setTimeout(()=>{if(vref)vref.set({cfg:VCFG,storia:VSTORIA,updatedAt:Date.now()}).catch(()=>{})},1500)}
+function valSnap(){const T=valTotals();if(!T.own.length&&!T.miss.length)return;const k=new Date().toISOString().slice(0,10),n={b:Math.round(T.b),m:Math.round(T.m)};
+ const o=VSTORIA[k];if(o&&o.b===n.b&&o.m===n.m)return;VSTORIA[k]=n;const ks=Object.keys(VSTORIA).sort();while(ks.length>400)delete VSTORIA[ks.shift()];saveVal()}
+(async()=>{if(await rolePromise!=="owner")return;let db=null;try{db=await claude.use("db")}catch(e){}if(!db)return;const ref=db.doc("privato/valore");
+ ref.onSnapshot(s=>{if(s.metadata.fromCache)return;vref=ref;const d=s.exists?s.data():null;if(!d)return saveVal();
+  if(d.cfg)VCFG=vMerge(d.cfg);VSTORIA={...(d.storia||{}),...VSTORIA};try{localStorage.setItem(VKEY,JSON.stringify({cfg:VCFG,storia:VSTORIA}))}catch(e){}renderValore()},()=>{})})();
+// ---- condizione nella scheda della tasca ----
+function paintSheetVal(){const box=document.getElementById("sh-val");if(!box)return;const x=cur;if(!VREADY||!x||x.t!=="c"||!isOwnerView()){box.hidden=true;return}
+ box.hidden=false;const r=valueOf(x),grp=document.getElementById("sh-cond");grp.hidden=!r.own;document.getElementById("sh-cond-l").textContent=r.own?"Condizione":"Costo stimato (NM, italiano)";
+ grp.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",r.declared&&b.dataset.c===r.cond));
+ document.getElementById("sh-val-v").textContent=r.v==null?"—":"≈ "+eur(r.v);
+ document.getElementById("sh-val-t").textContent=(r.own&&!r.declared?"Condizione non dichiarata: la conto Near Mint. ":r.own?COND_L[r.cond]+". ":"")+valHow(r);
+ if(r.src==="attesa"){const id=x.id;ensurePrice(x).then(()=>{if(cur&&cur.id===id)paintSheetVal()})}}
+document.querySelectorAll("#sh-cond button").forEach(b=>b.onclick=()=>{if(!cur)return;setMeta(cur.id,{c:b.dataset.c});paintSheetVal();valChanged()});
+// ---- la sezione Valore ----
+const VW={tab:"own",only:"",sort:"val"};let VDONE=false;
+function valChanged(){clearTimeout(valChanged.t);valChanged.t=setTimeout(()=>{valSnap();if(!document.getElementById("v-valore").hidden)renderValore()},400)}
+function valShow(){if(!VREADY)return;if(!VDONE){VDONE=true;renderValore()}refreshPrices(false)}
+function vlRow(x){const r=valueOf(x),m=M(x.id),p=parseSet(x),st=getS(x.id),man=typeof m.v==="number";
+ const cap=!r.own&&m.max?`<span class="pill ${r.v!=null&&m.max<r.v?"warnp":"max"}" title="Il tuo tetto di spesa">tetto ${eur(m.max)}</span>`:"";
+ const sel=r.own?`<select class="vl-cond${r.declared?"":" undecl"}" data-vc="${x.id}" aria-label="Condizione di ${esc(itName(x.n))}"><option value="">NM?</option>${COND.map(c=>`<option value="${c}"${r.declared&&r.cond===c?" selected":""}>${c}</option>`).join("")}</select>`:"";
+ return `<div class="vl-row${r.v==null?" nov":""}"><button class="vl-th" data-vo="${x.id}" aria-label="Apri la tasca di ${esc(itName(x.n))}">${th(x)}</button>
+  <div class="vl-txt"><b>${esc(itName(x.n))}</b><small>${esc(setIt(p.set))}${p.num?" "+esc(p.num):""} · ${posLabel(x)}${st===1?" · ordinata":""}</small><small class="vl-how">${esc(valHow(r))}</small></div>
+  <div class="vl-side">${sel}${cap}<span class="vl-v" data-vm="${x.id}">${r.v==null?"—":eur(r.v)}</span><button class="linkbtn vl-man" data-vm="${x.id}">${man?"modifica":"a mano"}</button></div></div>`}
+function renderValore(){const el=document.getElementById("v-valore");if(!el||!VREADY||!VDONE)return;const T=valTotals();
+ const focus=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.vmi;if(focus)return;
+ const tot=T.b+T.m,share=tot?Math.round(T.b/tot*100):0,dates=Object.keys(VSTORIA).sort(),today=new Date().toISOString().slice(0,10);
+ const past=dates.filter(d=>d<=new Date(Date.now()-6*864e5).toISOString().slice(0,10)).pop(),pv=past&&VSTORIA[past];
+ const dlt=pv&&pv.b?Math.round(T.b-pv.b):0,upd=Object.values(PR).map(p=>p.u||"").filter(Boolean).sort().pop();
+ let rows=(VW.tab==="own"?T.own:T.miss).slice();
+ if(VW.only==="undecl")rows=rows.filter(x=>!COND.includes(M(x.id).c));if(VW.only==="noval")rows=rows.filter(x=>valueOf(x).v==null);
+ rows.sort(VW.sort==="val"?(a,b)=>(valueOf(b).v||0)-(valueOf(a).v||0)||a.page-b.page:(a,b)=>a.page-b.page||(+a.id.split("-")[1])-(+b.id.split("-")[1]));
+ const nU=T.undecl.length,nN=(VW.tab==="own"?T.own:T.miss).filter(x=>valueOf(x).v==null).length;
+ el.innerHTML=`<div class="wl-head"><div><h2>Valore del binder</h2><p>Stima in euro per carte in italiano, con i prezzi Cardmarket. Le stampe non sono contate.</p></div></div>
+ <div class="vl-hero"><div class="vl-k own"><span>Il binder oggi vale</span><b>≈ ${eur0(T.b)}</b><small>${T.own.length} carte nel binder · ${nU?`${nU} senza condizione, contate NM`:"tutte con la condizione"}</small>${dlt?`<small class="vl-d ${dlt>0?"up":"dn"}">${dlt>0?"+":"−"}${eur0(Math.abs(dlt))} dal ${new Date(past).toLocaleDateString("it-IT",{day:"numeric",month:"short"})}</small>`:""}</div>
+  <div class="vl-k miss"><span>Per completarlo servono</span><b>≈ ${eur0(T.m)}</b><small>${T.miss.length} carte mancanti, in NM${T.ord?` · ${eur0(T.ord)} già ordinate`:""}</small></div></div>
+ <div class="vl-prog" role="img" aria-label="Hai il ${share}% del valore del binder finito"><i style="width:${share}%"></i></div>
+ <p class="vl-cap">Hai già il <b>${share}%</b> del valore del binder finito (≈ ${eur0(tot)}).</p>
+ <p class="vl-src">${VLOAD?`<span class="vl-load">Scarico i prezzi… ${VLOAD.done} di ${VLOAD.tot}</span>`:`Prezzi Cardmarket ${upd?"del "+new Date(upd).toLocaleDateString("it-IT",{day:"numeric",month:"long"}):"non ancora scaricati"}`}${VFAIL&&!VLOAD?` · ${VFAIL} non scaricati, riprova`:""} · <button class="linkbtn" id="vl-ref"${VLOAD?" disabled":""}>Aggiorna i prezzi</button></p>
+ ${nU?`<div class="vl-todo"><span><b>${nU} carte</b> nel binder non hanno la condizione: le conto Near Mint.</span><span><button class="btn" data-vq="undecl">Dichiarale</button><button class="btn" id="vl-allnm">Segna tutte NM</button></span></div>`:""}
+ <div class="vl-bar"><div class="seg vl-tabs" role="group" aria-label="Elenco"><button data-vt="own" aria-pressed="${VW.tab==="own"}">Nel binder · ${T.own.length}</button><button data-vt="miss" aria-pressed="${VW.tab==="miss"}">Mancanti · ${T.miss.length}</button></div>
+  <div class="vl-filt">${VW.tab==="own"?`<button class="chip" data-vq="undecl" aria-pressed="${VW.only==="undecl"}">Senza condizione · ${nU}</button>`:""}<button class="chip" data-vq="noval" aria-pressed="${VW.only==="noval"}">Senza prezzo · ${nN}</button>
+  <label class="vl-sort">Ordina <select id="vl-sort"><option value="val"${VW.sort==="val"?" selected":""}>per valore</option><option value="page"${VW.sort==="page"?" selected":""}>per pagina</option></select></label></div></div>
+ <div class="vl-list">${rows.length?rows.map(vlRow).join(""):`<div class="empty">${VW.only?"Nessuna carta con questo filtro.":"Nessuna carta qui."}</div>`}</div>
+ <details class="vl-howto"><summary>Come stimo il valore</summary>
+  <p>Parto dalla <b>tendenza Cardmarket</b> in euro (la media delle vendite recenti), che TCGdex aggiorna ogni giorno; se manca uso la media degli ultimi 30 giorni. Cardmarket non dà un prezzo per lingua: il dato mescola tutte le lingue, e le italiane di solito si vendono un po' meno, tanto più quanto la carta è vecchia. Per questo applico un coefficiente per epoca, poi uno per la condizione (la tendenza vale per copie Near Mint).</p>
+  <p>È una stima: per le carte che contano, guarda su Cardmarket con il filtro Italiano e scrivi il prezzo a mano, che vince sempre.</p>
+  <div class="vl-cfg"><fieldset><legend>Italiano rispetto al prezzo Cardmarket</legend>${VAL_ERAS.map(([k,l,y])=>`<label><span>${l} <small>${y}</small></span><span class="vl-in"><input type="number" min="5" max="150" step="5" inputmode="numeric" data-vl="${k}" value="${Math.round(VCFG.lang[k]*100)}"> %</span></label>`).join("")}</fieldset>
+  <fieldset><legend>Condizione rispetto a Near Mint</legend>${COND.map(c=>`<label><span>${c} <small>${COND_L[c]}</small></span><span class="vl-in"><input type="number" min="0" max="150" step="5" inputmode="numeric" data-vcf="${c}" value="${Math.round(VCFG.cond[c]*100)}"> %</span></label>`).join("")}</fieldset></div>
+  <button class="linkbtn" id="vl-reset">Rimetti i valori consigliati</button></details>`}
+const VEL=document.getElementById("v-valore");
+VEL.addEventListener("click",e=>{const t=e.target.closest("button,[data-vm]");if(!t)return;
+ if(t.id==="vl-ref")return refreshPrices(true);
+ if(t.id==="vl-allnm"){T0=valTotals().undecl;T0.forEach(x=>setMeta(x.id,{c:"NM"}));valChanged();return renderValore()}
+ if(t.id==="vl-reset"){VCFG=JSON.parse(JSON.stringify(VCFG0));saveVal();valChanged();return renderValore()}
+ if(t.dataset.vt){VW.tab=t.dataset.vt;if(VW.tab==="miss"&&VW.only==="undecl")VW.only="";return renderValore()}
+ if(t.dataset.vq){VW.only=VW.only===t.dataset.vq&&t.classList.contains("chip")?"":t.dataset.vq;VW.tab=t.dataset.vq==="undecl"?"own":VW.tab;renderValore();if(!t.classList.contains("chip"))VEL.querySelector(".vl-bar").scrollIntoView({behavior:"smooth",block:"start"});return}
+ if(t.dataset.vo){const x=all.find(y=>y.id===t.dataset.vo);if(x)open(x);return}
+ if(t.dataset.vm){const id=t.dataset.vm,x=all.find(y=>y.id===id),side=t.closest(".vl-side"),m=M(id);if(!side||side.querySelector("input"))return;
+  const cur0=typeof m.v==="number"?String(m.v).replace(".",","):"";side.querySelector(".vl-v").outerHTML=`<input class="vl-mi" data-vmi="${id}" inputmode="decimal" value="${cur0}" placeholder="€" aria-label="Prezzo a mano di ${esc(itName(x.n))}, vuoto per tornare alla stima">`;
+  const inp=side.querySelector("input");inp.focus();inp.select();
+  const done=()=>{const v=parseFloat(inp.value.replace(/[^\d,.]/g,"").replace(",","."));setMeta(id,{v:isFinite(v)&&v>0?Math.round(v*100)/100:null});inp.dataset.vmi="";valChanged();renderValore();renderLists()};
+  inp.addEventListener("blur",done,{once:true});inp.addEventListener("keydown",ev=>{if(ev.key==="Enter")inp.blur();if(ev.key==="Escape"){inp.value=cur0;inp.blur()}})}});
+var T0=null;
+VEL.addEventListener("change",e=>{const t=e.target;
+ if(t.dataset.vc!==undefined&&t.dataset.vc){setMeta(t.dataset.vc,{c:t.value});valChanged();t.classList.toggle("undecl",!t.value);return}
+ if(t.id==="vl-sort"){VW.sort=t.value;return renderValore()}
+ const v=Math.max(0,Math.min(150,parseFloat(t.value)||0))/100;
+ if(t.dataset.vl){VCFG.lang[t.dataset.vl]=v;saveVal();valChanged()}if(t.dataset.vcf){VCFG.cond[t.dataset.vcf]=v;saveVal();valChanged()}});
+var VREADY=true;renderLists();if(location.hash==="#valore"&&isOwnerView())valShow();
 render();
 if(!location.hash){let lv=null;try{lv=localStorage.getItem(KEY+"-view")}catch(e){}if(lv&&lv!=="binder"&&VIEWS[lv]){try{history.replaceState(null,"","#"+lv)}catch(e){}}}
 showView();

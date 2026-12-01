@@ -22,7 +22,10 @@ Web app gratuita: sito su GitHub Pages, dati su Firebase (piano Spark, gratuito)
 ## Dati in Firestore
 - `binder/state` — stato delle tasche e date di arrivo (leggibile da tutti, scrive solo Leo)
 - `binder/modifiche` — carte cambiate da Leo, tasca per tasca, con la carta che c'era prima per poterla rimettere (leggibile da tutti, scrive solo Leo)
-- `privato/wants` — priorità, prezzo massimo e note (solo Leo)
+- `privato/wants` — priorità, prezzo massimo, note, condizione (`c`: M, NM, EX, GD, LP, PL, P) e prezzo scritto a mano (`v`) per tasca (solo Leo)
+- `privato/valore` — coefficienti della stima (`cfg.lang` per epoca, `cfg.cond` per condizione) e storico giornaliero dei totali (`storia`) (solo Leo)
+
+Prezzi: tendenza Cardmarket in euro letta da TCGdex (`/v2/en/cards/{set}-{numero}`), salvata sul dispositivo per 20 ore.
 - `binder/immagini` — indice delle immagini caricate da Leo (leggibile da tutti)
 - `stampe/<tasca>` — l'immagine caricata per quella tasca, JPG 744×1039 compresso (leggibile da tutti, scrive solo Leo)
 - `messaggi/*` — messaggi degli amici, con stato e risposta di Leo (li crea chiunque; li gestisce Leo; ogni amico rilegge i propri)
