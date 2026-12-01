@@ -2055,17 +2055,19 @@ var VFAIL=0,VKEY=KEY+"-valore",PKEY=KEY+"-prezzi",VCFG=JSON.parse(JSON.stringify
 const vMerge=c=>({cond:{...VCFG0.cond,...((c||{}).cond||{})},lang:{...VCFG0.lang,...((c||{}).lang||{})},usd:(c&&c.usd>0)?c.usd:VCFG0.usd});
 try{const c=JSON.parse(localStorage.getItem(VKEY)||"null");if(c){VCFG=vMerge(c.cfg);VSTORIA=c.storia||{}}}catch(e){}
 try{PR=JSON.parse(localStorage.getItem(PKEY)||"{}")||{}}catch(e){PR={}}
-const savePR=()=>{try{localStorage.setItem(PKEY,JSON.stringify(PR))}catch(e){}};
+const savePR=()=>{PIDN=null;try{localStorage.setItem(PKEY,JSON.stringify(PR))}catch(e){}};
 const pct=v=>Math.round(v*100)+"%",eur0=v=>Math.round(v).toLocaleString("it-IT")+" €";
 const refId=r=>r?r.set+"-"+r.lid:"";
+var PIDN=null;function pidCount(pid){if(!pid)return 0;if(!PIDN){PIDN={};Object.values(PR).forEach(p=>{if(p&&p.pid)PIDN[p.pid]=(PIDN[p.pid]||0)+1})}return PIDN[pid]||0}
 const valEra=x=>{const k=eraOf(x)[0];const e=VAL_ERAS.find(e=>e[3].includes(k));return e?e[0]:"moderno"};
 function valueOf(x){const m=M(x.id),own=getS(x.id)===2,declared=own&&COND.includes(m.c),cond=declared?m.c:"NM";
  const lang=VCFG.lang[valEra(x)],ck=VCFG.cond[cond],o={own,cond,declared,lang,ck,v:null};
  if(typeof m.v==="number"&&m.v>0)return{...o,v:m.v,src:"tuo"};
  const r=tcgRef(x,SETS),p=r&&PR[refId(r)];if(!r)return{...o,src:"slegata"};if(!p)return{...o,src:"attesa"};if(!p.c&&!p.usd)return{...o,src:"senza"};
  const rev=/reverse/i.test(x.s);let b=p.c?(rev?(p.c.th||p.c.a30h):(p.c.trend||p.c.avg30||p.c.avg7||p.c.avg||p.c.low)):0,src="cm";
- if(!b&&p.usd){b=Math.round(p.usd*VCFG.usd*100)/100;src="tp"}if(!b)return{...o,src:"senza"};
- return{...o,v:Math.round(b*lang*ck*100)/100,base:b,usd:p.usd,src,u:p.u}}
+ const hol=/holo|SIR|\bIR\b|Full Art|segreta|Prime|LEGEND/i.test(x.s),usd=(hol?(p.uh||p.un):(p.un||p.uh))||p.usd;
+ if(usd&&(!b||pidCount(p.pid)>1)){b=Math.round(usd*VCFG.usd*100)/100;src="tp"}if(!b)return{...o,src:"senza"};
+ return{...o,v:Math.round(b*lang*ck*100)/100,base:b,usd,src,u:p.u}}
 const NOVAL={slegata:"Non trovo la carta su TCGdex",attesa:"Prezzo non ancora scaricato",senza:"Cardmarket non ha un prezzo"};
 function valHow(r){if(r.src==="tuo")return"Prezzo scritto da te";if(r.v==null)return NOVAL[r.src]+": puoi scriverlo a mano";
  return(r.src==="tp"?`TCGplayer (USA) ${String(r.usd).replace(".",",")} $ ≈ ${eur(r.base)}`:`Cardmarket ${eur(r.base)}`)+` × italiano ${pct(r.lang)}`+(r.ck!==1?` × ${r.cond} ${pct(r.ck)}`:"")}
@@ -2077,9 +2079,10 @@ function valPill(x){if(!VREADY||x.t!=="c"||!isOwnerView())return"";const r=value
 async function tcgPricing(r){const tries=[r.lid];if(/^\d+$/.test(r.lid))[String(+r.lid),r.lid.padStart(3,"0")].forEach(v=>{if(!tries.includes(v))tries.push(v)});
  for(const lid of tries){const res=await fetch(`${TCGAPI}en/cards/${encodeURIComponent(r.set+"-"+lid)}`);if(res.status===404)continue;if(!res.ok)throw new Error("http");return await res.json()}return null}
 function storePrice(id,d){const pr=d&&d.pricing||{},cm=pr.cardmarket,tp=pr.tcgplayer;let usd=null;
- if(tp)for(const k of["holofoil","normal","unlimited-holofoil","1st-edition-holofoil","reverse-holofoil"]){const o=tp[k];if(o&&(o.marketPrice>0||o.midPrice>0)){usd=o.marketPrice>0?o.marketPrice:o.midPrice;break}}
+ const tv=k=>{const o=tp&&tp[k];return o?(o.marketPrice>0?o.marketPrice:o.midPrice>0?o.midPrice:0):0};
+ const usdH=tv("holofoil")||tv("unlimited-holofoil")||tv("1st-edition-holofoil")||0,usdN=tv("normal")||tv("unlimited")||tv("1st-edition")||0;usd=usdH||usdN||tv("reverse-holofoil")||null;
  const ok=cm&&[cm.trend,cm.avg30,cm.avg7,cm.avg,cm.low,cm["trend-holo"]].some(v=>v>0);
- PR[id]=ok||usd?{t:Date.now(),u:(ok?cm.updated:tp&&tp.updated)||"",c:ok?{trend:cm.trend,avg30:cm.avg30,avg7:cm.avg7,avg:cm.avg,low:cm.low,th:cm["trend-holo"],a30h:cm["avg30-holo"]}:null,usd}:{t:Date.now(),none:d?"prezzo":"carta"}}
+ PR[id]=ok||usd?{t:Date.now(),u:(ok?cm.updated:tp&&tp.updated)||"",pid:ok?cm.idProduct:null,uh:usdH||null,un:usdN||null,c:ok?{trend:cm.trend,avg30:cm.avg30,avg7:cm.avg7,avg:cm.avg,low:cm.low,th:cm["trend-holo"],a30h:cm["avg30-holo"]}:null,usd}:{t:Date.now(),none:d?"prezzo":"carta"}}
 async function refreshPrices(force){if(VLOAD||navigator.onLine===false)return renderValore();VLOAD={done:0,tot:0,fail:0};if(!SETS)try{await loadSets()}catch(e){}const need=new Map();
  all.forEach(x=>{if(x.t!=="c")return;const r=tcgRef(x,SETS);if(!r)return;const id=refId(r),p=PR[id];if(force||!p||Date.now()-p.t>20*3600e3)need.set(id,r)});
  if(!need.size){VLOAD=null;return renderValore()}const q=[...need.entries()];VLOAD.tot=q.length;renderValore();
