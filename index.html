@@ -482,6 +482,17 @@ code{font-family:var(--f-mono);font-size:.92em;background:var(--bg);border:1px s
 .sheet.login h4{font-family:var(--f-display);font-size:22px;margin:0}
 /* Ruoli: proprietario e amici */
 /* ---- Valore del binder ---- */
+.pill.deal{background:var(--own-soft);color:var(--ink);font-family:var(--f-mono)}
+.vl-soglie{font-family:var(--f-mono);color:var(--own)!important}
+.vl-cred{margin:4px 0 12px;padding:12px 14px;border:1px solid var(--gold);border-radius:12px;background:var(--paper);font-size:13.5px}
+.vl-cred>label{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700}.vl-cred input{width:90px;font:inherit;font-size:16px;text-align:right;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.vl-cred p{margin:8px 0 4px}.vl-cred ol{margin:0;padding-left:20px;display:grid;gap:4px}.vl-cred li span:first-child{margin-right:8px}.vl-cred li small{color:var(--muted)}.vl-cred li{line-height:1.5}
+.ck-price{margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.ck-price-in{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:13.5px}
+.ck-price input{width:90px;font:inherit;font-size:16px;text-align:right;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.ck-price select{font:inherit;font-size:15px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.ck-pv{margin:8px 0 0;font-size:14px}.ck-pv.deal{color:var(--own)}.ck-pv.fair{color:var(--ink)}.ck-pv.high{color:#a0402a}
+
 .vl-acts{display:flex;gap:10px;align-items:baseline}.vl-acts a{font-size:11.5px}.vl-pz{font-size:11.5px;color:var(--muted);font-family:var(--f-mono)}
 .vl-spent{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:13.5px}
 p.vl-spent{color:var(--muted);font-size:13px;border-style:dashed}
@@ -491,7 +502,7 @@ p.vl-spent{color:var(--muted);font-size:13px;border-style:dashed}
 .vl-chart figcaption{display:flex;gap:16px;font-size:12px;color:var(--muted);padding-top:4px}
 .vl-chart .kb::before,.vl-chart .km::before{content:"";display:inline-block;width:16px;height:0;border-top:2.5px solid var(--own);vertical-align:middle;margin-right:6px}.vl-chart .km::before{border-top:2.5px dashed var(--gold)}
 .sh-buy{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px}
-.sh-buy input{font:inherit;font-size:16px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}#sh-pz{width:80px;text-align:right}
+.sh-buy input{font:inherit;font-size:16px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 
 .pill.est{background:transparent;border:1px solid var(--gold);color:var(--ink);font-family:var(--f-mono)}
 .pill.warnp{background:#f3d2c8;color:#6b1f0e;font-family:var(--f-mono)}
@@ -865,7 +876,7 @@ html,body{overflow-x:clip}
     <button id="st1" data-v="1">Ordinata</button>
     <button id="st2" data-v="2">Nel binder</button>
   </div>
-  <div class="sh-val owner-only" id="sh-val" hidden><div class="sh-val-h"><span id="sh-cond-l">Condizione</span><b id="sh-val-v"></b></div><div class="cond7" id="sh-cond" role="group" aria-label="Condizione della carta"><button type="button" data-c="M" title="Mint">M</button><button type="button" data-c="NM" title="Near Mint">NM</button><button type="button" data-c="EX" title="Excellent">EX</button><button type="button" data-c="GD" title="Good">GD</button><button type="button" data-c="LP" title="Light Played">LP</button><button type="button" data-c="PL" title="Played">PL</button><button type="button" data-c="P" title="Poor">P</button></div><p id="sh-val-t"></p><div class="sh-buy" id="sh-buy"><label>Pagata <input id="sh-pz" inputmode="decimal" placeholder="—" aria-label="Prezzo pagato in euro"> €</label><label>il <input id="sh-pd" type="date" aria-label="Data d'acquisto"></label><a id="sh-cm" class="linkbtn" target="_blank" rel="noopener">Cardmarket IT ↗</a></div></div>
+  <div class="sh-val owner-only" id="sh-val" hidden><div class="sh-val-h"><span id="sh-cond-l">Condizione</span><b id="sh-val-v"></b></div><div class="cond7" id="sh-cond" role="group" aria-label="Condizione della carta"><button type="button" data-c="M" title="Mint">M</button><button type="button" data-c="NM" title="Near Mint">NM</button><button type="button" data-c="EX" title="Excellent">EX</button><button type="button" data-c="GD" title="Good">GD</button><button type="button" data-c="LP" title="Light Played">LP</button><button type="button" data-c="PL" title="Played">PL</button><button type="button" data-c="P" title="Poor">P</button></div><p id="sh-val-t"></p><div class="sh-buy" id="sh-buy"><a id="sh-cm" class="linkbtn" target="_blank" rel="noopener">Cardmarket IT ↗</a></div></div>
   <div class="sh-chg owner-only" id="sh-chg" hidden></div>
   <div class="sh-own-acts owner-only"><button class="btn" id="sh-change">Cambia carta</button><label class="btn" id="sh-up-l">Carica immagine<input type="file" id="sh-up" accept="image/*" class="sr"></label><button class="btn" id="sh-pick">Cerca un'altra immagine</button><button class="btn" id="sh-swap">Scambia con un'altra tasca</button><button class="linkbtn" id="sh-up-del" hidden>Togli l'immagine scelta</button></div>
   <div class="pk-panel owner-only" id="pk-panel" hidden><p class="cc-was">Scegli l'immagine da mostrare per questa tasca. La carta resta la stessa.</p>
@@ -1282,7 +1293,6 @@ function cardRow(x,p){const st=getS(x.id),m=M(x.id),isOpen=WL.carte.open.has(x.i
     <div class="seg3" role="group" aria-label="Stato">${[["0","Da trovare"],["1","Ordinata"],["2","Presa"]].map(([v,l])=>`<button data-act="st" data-v="${v}" data-id="${x.id}" data-f="st${v}-${x.id}" aria-pressed="${st===+v}">${l}</button>`).join("")}</div>
     <button class="btn" data-act="prio" data-id="${x.id}" data-f="prio-${x.id}" aria-pressed="${!!m.p}">${m.p?"★ Prioritaria":"☆ Segna prioritaria"}</button>
     <label class="price">Spendo al massimo <input type="text" inputmode="decimal" data-act="max" data-id="${x.id}" data-f="max-${x.id}" value="${m.max?String(m.max).replace(".",","):""}" placeholder="—" aria-label="Prezzo massimo in euro"> €</label>
-    ${st>=1?`<label class="price">Pagata <input type="text" inputmode="decimal" data-act="pz" data-id="${x.id}" data-f="pz-${x.id}" value="${m.pz?String(m.pz).replace(".",","):""}" placeholder="—" aria-label="Prezzo pagato in euro"> €</label>`:""}
    </div>
    <label class="notef">Nota<textarea data-act="note" data-id="${x.id}" data-f="note-${x.id}" rows="2" maxlength="300" placeholder="Es. vista al banco 14 a 18 €, condizioni EX">${esc(m.note||"")}</textarea></label>
    <div class="facts"><span>Set: ${esc(setIt(p.set))}${setIt(p.set)!==p.set?" ("+esc(p.set)+")":""}</span><span>Numero: ${esc(p.num||"—")}</span><span>Nome inglese: ${esc(en)}</span><span>${posLabel(x)}</span><button class="linkbtn" data-act="binder" data-id="${x.id}">Vedi nel binder</button></div>
@@ -1382,7 +1392,6 @@ LC.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(!t||t.
  else if(a==="binder"){goBinder(x)}});
 LC.addEventListener("change",e=>{const t=e.target;if(t.dataset.offer){toggleOffer(t.dataset.offer,t.checked);return}const id=t.dataset.id;if(!id)return;
  if(t.type==="checkbox"){setSlot(id,t.checked?2:0);return}
- if(t.dataset.act==="pz"){const v=parseFloat(String(t.value).replace(/[^\d,.]/g,"").replace(",","."));const ok=isFinite(v)&&v>0;setMeta(id,{pz:ok?Math.round(v*100)/100:null,pd:ok&&!M(id).pd?new Date().toISOString().slice(0,10):M(id).pd||""});listDirty=true}
  if(t.dataset.act==="max"){const v=parseFloat(String(t.value).replace(/[^\d,.]/g,"").replace(",","."));setMeta(id,{max:isFinite(v)&&v>0?Math.round(v*100)/100:null});listDirty=true}
  if(t.dataset.act==="note"){setMeta(id,{note:t.value.trim().slice(0,300)});listDirty=true}});
 LC.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset&&/^(max|pz)$/.test(e.target.dataset.act))e.target.blur()});
@@ -1965,12 +1974,20 @@ function verdict(x,lead){const st=getS(x.id),p=parseSet(x),pos=posOf(x);
   <div class="ck-main">${th(x,true)}<div class="ck-info"><h3>${esc(itName(x.n))}</h3>
    <p class="ck-set">${esc(setIt(p.set))}${setIt(p.set)!==p.set?` <span>(${esc(p.set)})</span>`:""} · <b>${esc(p.num||"senza numero")}</b>${p.variant?" · "+esc(p.variant):""}</p>
    <p class="ck-pos"><span class="ck-big">p. ${x.page}</span><span class="ck-big">riga ${pos.r}</span><span class="ck-big">col. ${pos.c}</span></p>
-   <p class="ck-side">${sideOf(x.page)} · ${esc(x.pageTitle)}</p>${lang}
+   <p class="ck-side">${sideOf(x.page)} · ${esc(x.pageTitle)}</p>${lang}${st<2?ckPriceBox(x):""}
    <div class="ck-act">${acts}</div></div>${miniPage(x)}</div></article>`}
 function ckRow(x){const st=getS(x.id),p=parseSet(x);
  const lbl=isOwnerView()?(st===2?"già nel binder":st===1?"ordinata":"ti serve"):(st===2?"Leo ce l'ha":st===1?"ordinata da Leo":"a Leo manca");
  return `<button class="ck-row" data-ck="pick" data-id="${x.id}">${th(x)}<span class="ck-rt"><b>${esc(itName(x.n))}</b> <span>${esc(setIt(p.set))} · ${esc(p.num||"—")}${p.variant?" · "+esc(p.variant):""}</span></span><span class="ck-rs">${lbl} · p. ${x.page}</span></button>`}
 let ckPick=null;
+// ---- B24: prezzo trovato al banco o su Vinted → affare, giusto o caro ----
+const CKP={id:null,price:"",cond:"NM"};
+function ckPriceBox(x){if(typeof VREADY==="undefined"||!VREADY)return"";if(CKP.id!==x.id){CKP.id=x.id;CKP.price="";CKP.cond="NM"}
+ const S=soglie(x),pv=parseFloat(String(CKP.price).replace(",","."));if(!S&&valueOf(x).src==="attesa")ensurePrice(x).then(()=>{if(ckPick===x.id||CKP.id===x.id)ckRefresh()});
+ const v=pv>0?priceVerdict(x,pv,CKP.cond):null;
+ return`<div class="ck-price"><div class="ck-price-in"><label>Prezzo trovato <input data-ckp inputmode="decimal" value="${esc(CKP.price)}" placeholder="€" aria-label="Prezzo trovato in euro"></label>
+  <label>Condizione <select data-ckc aria-label="Condizione della copia trovata">${COND.map(c=>`<option${c===CKP.cond?" selected":""}>${c}</option>`).join("")}</select></label></div>
+  ${v?`<p class="ck-pv ${v.k}">${v.h?`<b>${v.h}.</b> `:""}${esc(v.t)}</p>`:S?`<p class="ck-pv">Per una ${CKP.cond} italiana: affare fino a ${eur(Math.round(S.est*VCFG.deal*100)/100)}, prezzo giusto fino a ${eur(Math.round(S.est*VCFG.fair*100)/100)}.</p>`:`<p class="ck-pv">Prezzo di mercato non ancora scaricato.</p>`}</div>`}
 function ckRun(){const q=ckQ.value.trim();
  if(!q){ckOut.innerHTML=`<div class="ck-empty"><p>Cosa scrivere:</p><ul><li>il <b>numero</b> stampato in basso, con o senza il totale: <code>12/165</code>, <code>016/128</code>, <code>TG12</code>, <code>XY177</code></li><li>oppure il <b>nome</b>, in italiano o in inglese: <code>Feraligatr</code>, <code>Psyduck di Misty</code></li><li>meglio ancora entrambi: <code>Meganium 18/165</code></li></ul><p class="ck-tip">Oppure tocca <b>Fotografa la carta</b>: leggo nome e numero dalla foto. Tienila dritta, che riempia l'inquadratura, senza riflessi.</p></div>`;return}
  const Q=ckParse(q);
@@ -1989,7 +2006,9 @@ function ckRun(){const q=ckQ.value.trim();
   ckOut.innerHTML=verdict(best[0],exactNum?"":"Controlla che sia proprio questa versione: guarda set e numero.")+(others.length?`<p class="ck-lead">Altre carte simili nel binder:</p><div class="ck-list">${others.map(ckRow).join("")}</div>`:"");return}
  const list=sc.slice(0,12).map(r=>r[0]);
  ckOut.innerHTML=`<p class="ck-lead">${sc.length} carte del binder corrispondono: quale hai in mano? Guarda il numero in basso.</p><div class="ck-list">${list.map(ckRow).join("")}</div>${sc.length>12?`<p class="ck-note">Ne mostro 12: aggiungi il numero o il set per restringere.</p>`:""}`}
-let ckT=0;ckQ.addEventListener("input",()=>{ckPick=null;ckJust=null;clearTimeout(ckT);ckT=setTimeout(ckRun,120)});
+let ckT=0;CK.addEventListener("input",e=>{if(e.target.dataset&&e.target.dataset.ckp!==undefined){CKP.price=e.target.value;const pv=CK.querySelector(".ck-price");const x=byId[CKP.id];if(pv&&x){const tmp=document.createElement("div");tmp.innerHTML=ckPriceBox(x);pv.querySelector(".ck-pv").replaceWith(tmp.querySelector(".ck-pv"))}}});
+CK.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.ckc!==undefined){CKP.cond=e.target.value;const x=byId[CKP.id];const pv=CK.querySelector(".ck-price");if(pv&&x){const tmp=document.createElement("div");tmp.innerHTML=ckPriceBox(x);pv.querySelector(".ck-pv").replaceWith(tmp.querySelector(".ck-pv"))}}});
+ckQ.addEventListener("input",()=>{ckPick=null;ckJust=null;clearTimeout(ckT);ckT=setTimeout(ckRun,120)});
 ckQ.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();clearTimeout(ckT);ckRun();const b=ckOut.querySelector('[data-ck="put"],.ck-row');if(b&&!window.matchMedia("(pointer: coarse)").matches)b.focus()}});
 const ckLog=[];
 function logCk(x,what){ckLog.unshift({id:x.id,what});ckLog.length=Math.min(ckLog.length,12);renderLog()}
@@ -2069,7 +2088,7 @@ ckPhoto.addEventListener("change",async()=>{const f=ckPhoto.files&&ckPhoto.files
  finally{ocrMsg=null;ckPhotoL.classList.remove("busy");lbl.textContent="Fotografa la carta"}});
 
 // ================= Registro errori (gli errori arrivano a Leo, non solo sullo schermo di chi li vede) =================
-const APPV="v30";
+const APPV="v31";
 (function(){const seen=new Set();let n=0;const NOISE=/ResizeObserver|Failed to fetch|NetworkError|Load failed|network error|QuotaExceeded|AbortError|Script error\.?$/i;
  const send=e=>{const k=e.m+"|"+e.s;if(!e.m||seen.has(k)||n>=5||NOISE.test(e.m))return;seen.add(k);n++;
   try{if(window.APP&&APP.logError)APP.logError({...e,v:APPV,p:(location.hash||"#binder").slice(0,60),r:typeof ROLE==="string"?ROLE:""})}catch(x){}};
@@ -2085,9 +2104,9 @@ document.addEventListener("click",e=>{if(e.target&&e.target.id==="err-clear"){ER
 // un coefficiente per epoca porta il prezzo all'italiano, uno per condizione lo porta alla copia reale.
 var COND=["M","NM","EX","GD","LP","PL","P"],COND_L={M:"Mint",NM:"Near Mint",EX:"Excellent",GD:"Good",LP:"Light Played",PL:"Played",P:"Poor"};
 var VAL_ERAS=[["vintage","Wizards ed e-Card","1999–2003",["wotc","neo","ecard"]],["hgss","Diamante e Perla, HeartGold SoulSilver","2008–11",["dp","hgss"]],["xysm","XY e Sole e Luna","2016–19",["xy","sl"]],["moderno","Spada e Scudo, Scarlatto e Violetto, Megaevoluzione","2021–26",["swsh","sv","meg"]]];
-var VCFG0={cond:{M:1,NM:1,EX:.8,GD:.65,LP:.5,PL:.3,P:.15},lang:{vintage:.6,hgss:.65,xysm:.7,moderno:.8},usd:.9};
+var VCFG0={cond:{M:1,NM:1,EX:.8,GD:.65,LP:.5,PL:.3,P:.15},lang:{vintage:.6,hgss:.65,xysm:.7,moderno:.8},usd:.9,deal:.8,fair:1.05};
 var VFAIL=0,VKEY=KEY+"-valore",PKEY=KEY+"-prezzi",VCFG=JSON.parse(JSON.stringify(VCFG0)),VSTORIA={},PR={},VLOAD=null,vref=null;
-const vMerge=c=>({cond:{...VCFG0.cond,...((c||{}).cond||{})},lang:{...VCFG0.lang,...((c||{}).lang||{})},usd:(c&&c.usd>0)?c.usd:VCFG0.usd});
+const vMerge=c=>({cond:{...VCFG0.cond,...((c||{}).cond||{})},lang:{...VCFG0.lang,...((c||{}).lang||{})},usd:(c&&c.usd>0)?c.usd:VCFG0.usd,deal:(c&&c.deal>0)?c.deal:VCFG0.deal,fair:(c&&c.fair>0)?c.fair:VCFG0.fair});
 try{const c=JSON.parse(localStorage.getItem(VKEY)||"null");if(c){VCFG=vMerge(c.cfg);VSTORIA=c.storia||{}}}catch(e){}
 try{PR=JSON.parse(localStorage.getItem(PKEY)||"{}")||{}}catch(e){PR={}}
 const savePR=()=>{PIDN=null;try{localStorage.setItem(PKEY,JSON.stringify(PR))}catch(e){}};
@@ -2110,10 +2129,21 @@ const CM_COND={M:1,NM:2,EX:3,GD:4,LP:5,PL:6,P:7};
 // pagina Cardmarket della carta con le sole offerte in italiano, dalla condizione indicata in su
 function cmIt(x,r){r=r||valueOf(x);if(r.pid)return`https://www.cardmarket.com/it/Pokemon/Products?idProduct=${r.pid}&language=5&minCondition=${CM_COND[r.cond]||2}`;
  return"https://www.cardmarket.com/it/Pokemon/Products/Search?searchString="+encodeURIComponent(enName(x.n))}
+// ---- Soglie di prezzo (B9) e verdetto su un prezzo trovato (B24) ----
+// stima in italiano NM della carta, poi portata alla condizione della copia trovata
+function fairOf(x,cond){const r=valueOf(x);if(r.v==null)return null;const nm=r.own?r.v/(VCFG.cond[r.cond]||1):r.v;return Math.round(nm*(VCFG.cond[cond||"NM"]||1)*100)/100}
+function soglie(x,cond){const f=fairOf(x,cond);return f==null?null:{deal:Math.round(f*VCFG.deal*100)/100,fair:Math.round(f*VCFG.fair*100)/100,est:f}}
+function priceVerdict(x,price,cond){const S=soglie(x,cond),m=M(x.id);if(!S)return{k:"na",t:"Non ho ancora una stima per questa carta: puoi scriverla a mano nella sezione Valore."};
+ const d=Math.round((price/S.est-1)*100),c=cond||"NM";
+ const v=price<=S.deal?{k:"deal",h:"Affare",t:`${-d}% sotto la stima per una ${c} italiana (≈ ${eur(S.est)}).`}:price<=S.fair?{k:"fair",h:"Prezzo giusto",t:`In linea con la stima per una ${c} italiana (≈ ${eur(S.est)}).`}
+  :{k:"high",h:"Caro",t:`${d}% sopra la stima per una ${c} italiana (≈ ${eur(S.est)}): sotto ${eur(S.fair)} sarebbe giusto.`};
+ if(m.max)v.t+=price<=m.max?` Sei sotto il tuo tetto di ${eur(m.max)}.`:` Il tuo tetto è ${eur(m.max)}.`;return v}
 function valTotals(){const own=[],miss=[];all.forEach(x=>{if(x.t==="c")(getS(x.id)===2?own:miss).push(x)});
  const S=a=>a.reduce((s,x)=>s+(valueOf(x).v||0),0);
  return{own,miss,b:S(own),m:S(miss),ord:S(miss.filter(x=>getS(x.id)===1)),undecl:own.filter(x=>!COND.includes(M(x.id).c)),noval:[...own,...miss].filter(x=>valueOf(x).v==null)}}
-function valPill(x){if(!VREADY||x.t!=="c"||!isOwnerView())return"";const r=valueOf(x);return r.v==null?"":`<span class="pill est" title="${esc(valHow(r))}">≈ ${eur(r.v)}</span>`}
+function valPill(x){if(!VREADY||x.t!=="c"||!isOwnerView())return"";const r=valueOf(x);if(r.v==null)return"";
+ if(!r.own){const S=soglie(x);return`<span class="pill deal" title="Affare: fino a ${eur(S.deal)}, carta italiana NM">affare ≤ ${eur(S.deal)}</span><span class="pill est" title="${esc(valHow(r))}">giusto ≤ ${eur(S.fair)}</span>`}
+ return`<span class="pill est" title="${esc(valHow(r))}">≈ ${eur(r.v)}</span>`}
 // ---- scaricare i prezzi (6 richieste alla volta, poi restano sul dispositivo per un giorno) ----
 async function tcgPricing(r){const tries=[r.lid];if(/^\d+$/.test(r.lid))[String(+r.lid),r.lid.padStart(3,"0")].forEach(v=>{if(!tries.includes(v))tries.push(v)});
  for(const lid of tries){const res=await fetch(`${TCGAPI}en/cards/${encodeURIComponent(r.set+"-"+lid)}`);if(res.status===404)continue;if(!res.ok)throw new Error("http");return await res.json()}return null}
@@ -2142,13 +2172,10 @@ function paintSheetVal(){const box=document.getElementById("sh-val");if(!box)ret
  grp.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",r.declared&&b.dataset.c===r.cond));
  document.getElementById("sh-val-v").textContent=r.v==null?"—":"≈ "+eur(r.v);
  document.getElementById("sh-val-t").textContent=(r.own&&!r.declared?"Condizione non dichiarata: la conto Near Mint. ":r.own?COND_L[r.cond]+". ":"")+valHow(r);
- const st=getS(x.id),m=M(x.id),pz=document.getElementById("sh-pz"),pd=document.getElementById("sh-pd");
- pz.parentNode.hidden=pd.parentNode.hidden=st<1;if(document.activeElement!==pz)pz.value=m.pz>0?String(m.pz).replace(".",","):"";if(document.activeElement!==pd)pd.value=m.pd||"";
  document.getElementById("sh-cm").href=cmIt(x,r);
+ if(!r.own&&r.v!=null){const S=soglie(x);document.getElementById("sh-val-t").textContent+=` Affare fino a ${eur(S.deal)}, prezzo giusto fino a ${eur(S.fair)}.`}
  if(r.src==="attesa"){const id=x.id;ensurePrice(x).then(()=>{if(cur&&cur.id===id)paintSheetVal()})}}
-const today=()=>new Date().toISOString().slice(0,10),parseEur=v=>{const n=parseFloat(String(v).replace(/[^\d,.]/g,"").replace(",","."));return isFinite(n)&&n>0?Math.round(n*100)/100:null};
-document.getElementById("sh-pz").addEventListener("change",e=>{if(!cur)return;const v=parseEur(e.target.value),m=M(cur.id);setMeta(cur.id,{pz:v,pd:v&&!m.pd?today():m.pd||""});paintSheetVal();valChanged()});
-document.getElementById("sh-pd").addEventListener("change",e=>{if(!cur)return;setMeta(cur.id,{pd:e.target.value||""});valChanged()});
+
 document.querySelectorAll("#sh-cond button").forEach(b=>b.onclick=()=>{if(!cur)return;setMeta(cur.id,{c:b.dataset.c});paintSheetVal();valChanged()});
 // ---- la sezione Valore ----
 const VW={tab:"own",only:"",sort:"val"};let VDONE=false;
@@ -2158,12 +2185,15 @@ function vlRow(x){const r=valueOf(x),m=M(x.id),p=parseSet(x),st=getS(x.id),man=t
  const cap=!r.own&&m.max?`<span class="pill ${r.v!=null&&m.max<r.v?"warnp":"max"}" title="Il tuo tetto di spesa">tetto ${eur(m.max)}</span>`:"";
  const sel=r.own?`<select class="vl-cond${r.declared?"":" undecl"}" data-vc="${x.id}" aria-label="Condizione di ${esc(itName(x.n))}"><option value="">NM?</option>${COND.map(c=>`<option value="${c}"${r.declared&&r.cond===c?" selected":""}>${c}</option>`).join("")}</select>`:"";
  return `<div class="vl-row${r.v==null?" nov":""}"><button class="vl-th" data-vo="${x.id}" aria-label="Apri la tasca di ${esc(itName(x.n))}">${th(x)}</button>
-  <div class="vl-txt"><b>${esc(itName(x.n))}</b><small>${esc(setIt(p.set))}${p.num?" "+esc(p.num):""} · ${posLabel(x)}${st===1?" · ordinata":""}</small><small class="vl-how">${esc(valHow(r))}</small></div>
-  <div class="vl-side">${sel}${cap}<span class="vl-v" data-vm="${x.id}">${r.v==null?"—":eur(r.v)}</span>${m.pz>0?`<small class="vl-pz">pagata ${eur(m.pz)}</small>`:""}<span class="vl-acts"><a class="linkbtn" href="${esc(cmIt(x,r))}" target="_blank" rel="noopener" title="Offerte in italiano su Cardmarket">Cardmarket IT ↗</a><button class="linkbtn vl-man" data-vm="${x.id}">${man?"modifica":"a mano"}</button></span></div></div>`}
-// ---- B3: quanto hai speso e quanto valgono oggi le stesse carte ----
-function vlSpent(T){const paid=[...T.own,...T.miss].filter(x=>M(x.id).pz>0);if(!paid.length)return`<p class="vl-spent">Scrivi quanto hai pagato una carta (dalla sua scheda o dalla mancolista): qui vedrai quanto hai speso e quanto vale oggi.</p>`;
- const sp=paid.reduce((s,x)=>s+M(x.id).pz,0),val=paid.reduce((s,x)=>s+(valueOf(x).v||0),0),d=Math.round(val-sp);
- return`<div class="vl-spent"><span>Speso finora <b>${eur0(sp)}</b> per ${paid.length} ${paid.length===1?"carta":"carte"}</span><span>oggi valgono <b>≈ ${eur0(val)}</b></span><span class="vl-d ${d>=0?"up":"dn"}">${d>=0?"+":"−"}${eur0(Math.abs(d))}</span></div>`}
+  <div class="vl-txt"><b>${esc(itName(x.n))}</b><small>${esc(setIt(p.set))}${p.num?" "+esc(p.num):""} · ${posLabel(x)}${st===1?" · ordinata":""}</small><small class="vl-how">${esc(valHow(r))}</small>${!r.own&&r.v!=null?`<small class="vl-soglie">affare ≤ ${eur(soglie(x).deal)} · giusto ≤ ${eur(soglie(x).fair)}</small>`:""}</div>
+  <div class="vl-side">${sel}${cap}<span class="vl-v" data-vm="${x.id}">${r.v==null?"—":eur(r.v)}</span><span class="vl-acts"><a class="linkbtn" href="${esc(cmIt(x,r))}" target="_blank" rel="noopener" title="Offerte in italiano su Cardmarket">Cardmarket IT ↗</a><button class="linkbtn vl-man" data-vm="${x.id}">${man?"modifica":"a mano"}</button></span></div></div>`}
+// ---- B9: hai del credito (per esempio da Vinted)? le carte da cercare, a prezzo giusto ----
+var VCRED=0;try{VCRED=+localStorage.getItem(KEY+"-credito")||0}catch(e){}
+function vlCredit(T){const pool=T.miss.filter(x=>getS(x.id)===0&&soglie(x)).map(x=>({x,f:soglie(x).fair,p:!!M(x.id).p}))
+  .sort((a,b)=>(b.p-a.p)||(a.f-b.f));let left=VCRED;const pick=[];for(const c of pool){if(c.f<=left){pick.push(c);left-=c.f}}
+ const tot=pick.reduce((s,c)=>s+c.f,0);
+ return`<div class="vl-cred"><label>Hai del credito da spendere? <span class="vl-in"><input id="vl-cred" inputmode="decimal" value="${VCRED||""}" placeholder="es. 80"> €</span></label>
+  ${VCRED>0?(pick.length?`<p>A prezzo giusto ci stanno <b>${pick.length} ${pick.length===1?"carta":"carte"}</b> (≈ ${eur0(tot)}): prima le prioritarie, poi le più economiche.</p><ol>${pick.slice(0,15).map(c=>`<li><span>${esc(itName(c.x.n))} <small>${esc(parseSet(c.x).num||"")}${c.p?" · ★":""}</small></span><span><b>≤ ${eur(c.f)}</b> <a class="linkbtn" href="${esc(cmIt(c.x))}" target="_blank" rel="noopener">Cardmarket IT ↗</a></span></li>`).join("")}</ol>${pick.length>15?`<p class="vl-src">… e altre ${pick.length-15}.</p>`:""}`:`<p>Con ${eur(VCRED)} non c'è una mancante a prezzo giusto: la più economica è sopra.</p>`):"<p class=\"vl-src\">Scrivi la cifra: ti dico quali mancanti cercare, a quale prezzo massimo.</p>"}</div>`}
 // ---- B2: andamento nel tempo, dallo storico giornaliero ----
 function vlChart(){const ks=Object.keys(VSTORIA).sort();if(ks.length<2)return`<p class="vl-src">Il grafico dell'andamento si riempie un giorno alla volta: ${ks.length?"oggi c'è il primo punto":"il primo punto arriva con i prezzi"}.</p>`;
  const W=640,H=180,L=56,R=16,T0=14,B=28,pts=ks.map(k=>({k,t:Date.parse(k),b:VSTORIA[k].b||0,m:VSTORIA[k].m||0}));
@@ -2188,18 +2218,20 @@ function renderValore(){const el=document.getElementById("v-valore");if(!el||!VR
   <div class="vl-k miss"><span>Per completarlo servono</span><b>≈ ${eur0(T.m)}</b><small>${T.miss.length} carte mancanti, in NM${T.ord?` · ${eur0(T.ord)} già ordinate`:""}</small></div></div>
  <div class="vl-prog" role="img" aria-label="Hai il ${share}% del valore del binder finito"><i style="width:${share}%"></i></div>
  <p class="vl-cap">Hai già il <b>${share}%</b> del valore del binder finito (≈ ${eur0(tot)}).</p>
- ${vlSpent(T)}${vlChart()}
+ ${vlChart()}
  <p class="vl-src">${VLOAD?`<span class="vl-load">Scarico i prezzi… ${VLOAD.done} di ${VLOAD.tot}</span>`:`Prezzi Cardmarket ${upd?"del "+new Date(upd).toLocaleDateString("it-IT",{day:"numeric",month:"long"}):"non ancora scaricati"}`}${VFAIL&&!VLOAD?` · ${VFAIL} non scaricati, riprova`:""} · <button class="linkbtn" id="vl-ref"${VLOAD?" disabled":""}>Aggiorna i prezzi</button></p>
  ${nU?`<div class="vl-todo"><span><b>${nU} carte</b> nel binder non hanno la condizione: le conto Near Mint.</span><span><button class="btn" data-vq="undecl">Dichiarale</button><button class="btn" id="vl-allnm">Segna tutte NM</button></span></div>`:""}
  <div class="vl-bar"><div class="seg vl-tabs" role="group" aria-label="Elenco"><button data-vt="own" aria-pressed="${VW.tab==="own"}">Nel binder · ${T.own.length}</button><button data-vt="miss" aria-pressed="${VW.tab==="miss"}">Mancanti · ${T.miss.length}</button></div>
   <div class="vl-filt">${VW.tab==="own"?`<button class="chip" data-vq="undecl" aria-pressed="${VW.only==="undecl"}">Senza condizione · ${nU}</button>`:""}<button class="chip" data-vq="noval" aria-pressed="${VW.only==="noval"}">Senza prezzo · ${nN}</button>
   <label class="vl-sort">Ordina <select id="vl-sort"><option value="val"${VW.sort==="val"?" selected":""}>per valore</option><option value="page"${VW.sort==="page"?" selected":""}>per pagina</option></select></label></div></div>
+ ${VW.tab==="miss"?vlCredit(T):""}
  <div class="vl-list">${rows.length?rows.map(vlRow).join(""):`<div class="empty">${VW.only?"Nessuna carta con questo filtro.":"Nessuna carta qui."}</div>`}</div>
  <details class="vl-howto"><summary>Come stimo il valore</summary>
   <p>Parto dalla <b>tendenza Cardmarket</b> in euro (la media delle vendite recenti), che TCGdex aggiorna ogni giorno; se manca uso la media degli ultimi 30 giorni, e se Cardmarket non ha dati il prezzo TCGplayer (mercato USA) convertito in euro. Cardmarket non dà un prezzo per lingua: il dato mescola tutte le lingue, e le italiane di solito si vendono un po' meno, tanto più quanto la carta è vecchia. Per questo applico un coefficiente per epoca, poi uno per la condizione (la tendenza vale per copie Near Mint).</p>
   <p>È una stima: per le carte che contano, guarda su Cardmarket con il filtro Italiano e scrivi il prezzo a mano, che vince sempre.</p>
   <div class="vl-cfg"><fieldset><legend>Italiano rispetto al prezzo Cardmarket</legend>${VAL_ERAS.map(([k,l,y])=>`<label><span>${l} <small>${y}</small></span><span class="vl-in"><input type="number" min="5" max="150" step="5" inputmode="numeric" data-vl="${k}" value="${Math.round(VCFG.lang[k]*100)}"> %</span></label>`).join("")}</fieldset>
   <fieldset><legend>Condizione rispetto a Near Mint</legend>${COND.map(c=>`<label><span>${c} <small>${COND_L[c]}</small></span><span class="vl-in"><input type="number" min="0" max="150" step="5" inputmode="numeric" data-vcf="${c}" value="${Math.round(VCFG.cond[c]*100)}"> %</span></label>`).join("")}</fieldset>
+  <fieldset><legend>Soglie di prezzo per comprare</legend><label><span>Affare <small>fino a questa quota della stima</small></span><span class="vl-in"><input type="number" min="10" max="150" step="5" inputmode="numeric" data-vsg="deal" value="${Math.round(VCFG.deal*100)}"> %</span></label><label><span>Prezzo giusto <small>fino a questa quota della stima</small></span><span class="vl-in"><input type="number" min="50" max="200" step="5" inputmode="numeric" data-vsg="fair" value="${Math.round(VCFG.fair*100)}"> %</span></label></fieldset>
   <fieldset><legend>Ripiego TCGplayer</legend><label><span>Cambio dollaro → euro <small>se Cardmarket non ha un prezzo, uso TCGplayer (USA)</small></span><span class="vl-in"><input type="number" min="0.5" max="1.5" step="0.01" inputmode="decimal" data-vusd value="${VCFG.usd}"> €/$</span></label></fieldset></div>
   <button class="linkbtn" id="vl-reset">Rimetti i valori consigliati</button></details>`}
 const VEL=document.getElementById("v-valore");
@@ -2216,9 +2248,12 @@ VEL.addEventListener("click",e=>{const t=e.target.closest("button,[data-vm]");if
   const done=()=>{const v=parseFloat(inp.value.replace(/[^\d,.]/g,"").replace(",","."));setMeta(id,{v:isFinite(v)&&v>0?Math.round(v*100)/100:null});inp.dataset.vmi="";valChanged();renderValore();renderLists()};
   inp.addEventListener("blur",done,{once:true});inp.addEventListener("keydown",ev=>{if(ev.key==="Enter")inp.blur();if(ev.key==="Escape"){inp.value=cur0;inp.blur()}})}});
 var T0=null;
+VEL.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="vl-cred")e.target.blur()});
 VEL.addEventListener("change",e=>{const t=e.target;
  if(t.dataset.vc!==undefined&&t.dataset.vc){setMeta(t.dataset.vc,{c:t.value});valChanged();t.classList.toggle("undecl",!t.value);return}
  if(t.id==="vl-sort"){VW.sort=t.value;return renderValore()}
+ if(t.id==="vl-cred"){const v=parseFloat(String(t.value).replace(/[^\d,.]/g,"").replace(",","."));VCRED=isFinite(v)&&v>0?Math.round(v):0;try{localStorage.setItem(KEY+"-credito",VCRED)}catch(e){}return renderValore()}
+ if(t.dataset.vsg){const v=parseFloat(String(t.value).replace(",","."))/100;if(v>0&&v<3){VCFG[t.dataset.vsg]=Math.round(v*100)/100;saveVal();valChanged()}return}
  const v=Math.max(0,Math.min(150,parseFloat(t.value)||0))/100;
  if(t.dataset.vusd!==undefined){const u=parseFloat(String(t.value).replace(",","."));if(u>0){VCFG.usd=Math.round(u*100)/100;saveVal();valChanged()}return}
  if(t.dataset.vl){VCFG.lang[t.dataset.vl]=v;saveVal();valChanged()}if(t.dataset.vcf){VCFG.cond[t.dataset.vcf]=v;saveVal();valChanged()}});

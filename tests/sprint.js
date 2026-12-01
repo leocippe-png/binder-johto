@@ -28,22 +28,39 @@ async function page(b,opts){const ctx=await b.newContext(opts);
  ok(await p.evaluate(()=>!!document.getElementById('upd')&&document.getElementById('upd').hidden),'B5 avviso di nuova versione presente e nascosto');
  // B3: prezzo pagato dalla scheda
  await p.goto('http://app.test/#binder');await p.waitForTimeout(700);await p.evaluate(()=>setSlot('2-8',2));await p.click('#slot-2-8');await p.waitForTimeout(500);
- ok(await p.isVisible('#sh-pz'),'B3 campo «Pagata» nella scheda di una carta nel binder');
- await p.fill('#sh-pz','35,50');await p.dispatchEvent('#sh-pz','change');await p.waitForTimeout(200);
- ok(await p.evaluate(()=>M('2-8').pz===35.5&&/^\d{4}-\d\d-\d\d$/.test(M('2-8').pd)),'B3 prezzo e data salvati');
+ ok(!(await p.$('#sh-pz')),'B25 niente campo «Pagata» nella scheda');
  const href=await p.getAttribute('#sh-cm','href');ok(/idProduct=\d+&language=5&minCondition=2/.test(href),'B1 link Cardmarket IT nella scheda: '+href);
  await p.click('#sh-close');
  // B2 + B3 nella sezione Valore
  await p.evaluate(()=>{VSTORIA["2026-11-28"]={b:900,m:3400};VSTORIA["2026-11-30"]={b:1000,m:3300}});
  await p.click('.tabbar [data-view="valore"]');await p.waitForFunction(()=>!/Scarico/.test(document.getElementById('v-valore').textContent),null,{timeout:30000});await p.waitForTimeout(300);
  ok(await p.isVisible('.vl-chart svg'),'B2 grafico del valore visibile');
- ok(/Speso finora 36 € per 1 carta/.test(await p.textContent('.vl-spent')),'B3 «speso finora» in testa: '+(await p.textContent('.vl-spent')));
+ ok(!(await p.$('.vl-spent')),'B25 niente «speso finora» nella sezione Valore');
  const l=await p.getAttribute('.vl-row a[href*="cardmarket"]','href');ok(/language=5/.test(l),'B1 link Cardmarket IT nelle righe');
  await p.screenshot({path:path.join(__dirname,'sprint-valore.png')});
  // B1 condizione dichiarata → minCondition
  await p.evaluate(()=>setMeta('2-8',{c:'EX'}));await p.evaluate(()=>{open(byIdA['2-8'])});await p.waitForTimeout(200);ok(/minCondition=3/.test(await p.getAttribute('#sh-cm','href')),'B1 la condizione EX filtra da Excellent in su');
- // B3 mancolista: campo Pagata su carta ordinata
- await p.evaluate(()=>{setSlot('2-0',1)});await p.goto('http://app.test/#mancolista-carte');await p.waitForTimeout(600);
- ok(await p.evaluate(()=>{WL.carte.open.add('2-0');renderLists();return !!document.querySelector('[data-act="pz"][data-id="2-0"]')}),'B3 «Pagata» nella mancolista per le carte ordinate');
+ // B9: soglie in mancolista e credito da spendere
+ await p.keyboard.press('Escape');await p.waitForTimeout(200);
+ await p.goto('http://app.test/#mancolista-carte');await p.waitForTimeout(700);
+ ok(await p.evaluate(()=>document.querySelectorAll('#v-carte .pill.deal').length>100),'B9 soglia «affare» accanto alle mancanti in mancolista');
+ ok(await p.evaluate(()=>{WL.carte.open.add('2-0');renderLists();return !document.querySelector('[data-act="pz"]')}),'B25 niente «Pagata» in mancolista');
+ const pri=await p.evaluate(()=>{const c=all.filter(x=>x.t==='c'&&getS(x.id)===0&&soglie(x)&&soglie(x).fair>15&&soglie(x).fair<50).at(-1);setMeta(c.id,{p:1});return itName(c.n)});
+ await p.click('.tabbar [data-view="valore"]');await p.waitForTimeout(400);await p.click('[data-vt="miss"]');await p.waitForTimeout(200);
+ await p.fill('#vl-cred','60');await p.dispatchEvent('#vl-cred','change');await p.waitForTimeout(300);
+ const cr=await p.evaluate(()=>({t:document.querySelector('.vl-cred').textContent,n:document.querySelectorAll('.vl-cred li').length,first:(document.querySelector('.vl-cred li')||{}).textContent||''}));
+ ok(cr.n>0&&/A prezzo giusto ci stanno/.test(cr.t)&&/★/.test(cr.first)&&cr.first.startsWith(pri),'B9 con 60 € propone '+cr.n+' carte, prima la prioritaria: '+cr.first.slice(0,60));
+ ok(await p.evaluate(()=>document.querySelectorAll('.vl-soglie').length>0),'B9 soglie nelle righe delle mancanti');
+ await p.screenshot({path:path.join(__dirname,'sprint2-credito.png')});
+ // B24: verdetto sul prezzo trovato
+ await p.goto('http://app.test/#controlla');await p.waitForTimeout(500);await p.fill('#ck-q','Mareep 65/111');await p.waitForTimeout(400);
+ ok(await p.isVisible('[data-ckp]'),'B24 campo «Prezzo trovato» per una carta che manca');
+ const est=await p.evaluate(()=>soglie(byIdA['7-6']).est);
+ const pv=async(v,c)=>{if(c){await p.selectOption('[data-ckc]',c)}await p.fill('[data-ckp]',String(v).replace('.',','));await p.waitForTimeout(150);return p.textContent('.ck-pv')};
+ const a1=await pv((est*0.5).toFixed(2));ok(/^Affare\./.test(a1),'B24 metà stima → '+a1);
+ const a2=await pv((est*1.0).toFixed(2));ok(/^Prezzo giusto\./.test(a2),'B24 alla stima → '+a2);
+ const a3=await pv((est*1.6).toFixed(2));ok(/^Caro\./.test(a3),'B24 +60% → '+a3);
+ const a4=await pv((est*0.7).toFixed(2),'PL');ok(/^Caro\./.test(a4),'B24 70% della stima ma in PL → '+a4);
+ await p.screenshot({path:path.join(__dirname,'sprint2-verdetto.png')});
  const all=[...a.errs,...p.errs].filter(m=>!m.includes('prova del registro'));console.log('errori:',all);if(all.length)fail.push('errori pagina');
  await b.close();if(fail.length){console.log('FALLITE:',fail.length);process.exit(1)}})();
