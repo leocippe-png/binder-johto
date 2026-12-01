@@ -2069,7 +2069,7 @@ ckPhoto.addEventListener("change",async()=>{const f=ckPhoto.files&&ckPhoto.files
  finally{ocrMsg=null;ckPhotoL.classList.remove("busy");lbl.textContent="Fotografa la carta"}});
 
 // ================= Registro errori (gli errori arrivano a Leo, non solo sullo schermo di chi li vede) =================
-const APPV="v29";
+const APPV="v30";
 (function(){const seen=new Set();let n=0;const NOISE=/ResizeObserver|Failed to fetch|NetworkError|Load failed|network error|QuotaExceeded|AbortError|Script error\.?$/i;
  const send=e=>{const k=e.m+"|"+e.s;if(!e.m||seen.has(k)||n>=5||NOISE.test(e.m))return;seen.add(k);n++;
   try{if(window.APP&&APP.logError)APP.logError({...e,v:APPV,p:(location.hash||"#binder").slice(0,60),r:typeof ROLE==="string"?ROLE:""})}catch(x){}};
@@ -2233,7 +2233,9 @@ const legD=document.getElementById("legend-d");if(legD&&window.matchMedia("(min-
 // Avviso di nuova versione: il service worker nuovo prende il posto del vecchio appena installato;
 // se la pagina era già aperta, chiediamo di ricaricare. Al rientro nell'app (anche dalla Home dell'iPhone) si controlla se c'è un aggiornamento.
 if("serviceWorker" in navigator)addEventListener("load",()=>{const sw=navigator.serviceWorker,had=!!sw.controller;
- sw.addEventListener("controllerchange",()=>{if(had)document.getElementById("upd").hidden=false});
+ // avviso solo se la versione pubblicata è davvero diversa da quella aperta
+ sw.addEventListener("controllerchange",()=>{if(!had)return;fetch(location.pathname,{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV="([^"]+)"/);
+  if(m&&typeof APPV!=="undefined"&&m[1]!==APPV)document.getElementById("upd").hidden=false}).catch(()=>{})});
  sw.register("sw.js").then(reg=>{const chk=()=>{if(document.visibilityState==="visible")reg.update().catch(()=>{})};
   document.addEventListener("visibilitychange",chk);setInterval(chk,30*60e3)}).catch(()=>{});
  document.getElementById("upd-go").onclick=()=>location.reload();document.getElementById("upd-x").onclick=()=>{document.getElementById("upd").hidden=true}});
