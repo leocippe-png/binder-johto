@@ -1,0 +1,36 @@
+# Binder Johto · a ogni modifica sul ramo «dev» girano tutte le prove;
+# solo se passano il codice va su «main», che è il ramo pubblicato da GitHub Pages.
+name: Prove e pubblicazione
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pubblicazione
+  cancel-in-progress: false
+jobs:
+  prove:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - name: Installa le prove
+        working-directory: tests
+        run: npm ci
+      - name: Installa il browser
+        working-directory: tests
+        run: npx playwright install --with-deps chromium
+      - name: Tutte le prove
+        working-directory: tests
+        run: node run-all.js
+      - name: Pubblica su main (solo se le prove sono passate)
+        run: git push origin HEAD:main

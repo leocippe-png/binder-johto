@@ -1,0 +1,11 @@
+{
+  "name": "binder-johto-prove",
+  "private": true,
+  "description": "Prove automatiche dell'app Binder Johto (Playwright, Firebase finto, OCR)",
+  "scripts": { "test": "node run-all.js" },
+  "devDependencies": {
+    "playwright": "1.63.0",
+    "tesseract.js": "5.1.1",
+    "@tesseract.js-data/eng": "1.0.0"
+  }
+}

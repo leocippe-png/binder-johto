@@ -482,6 +482,17 @@ code{font-family:var(--f-mono);font-size:.92em;background:var(--bg);border:1px s
 .sheet.login h4{font-family:var(--f-display);font-size:22px;margin:0}
 /* Ruoli: proprietario e amici */
 /* ---- Valore del binder ---- */
+.vl-acts{display:flex;gap:10px;align-items:baseline}.vl-acts a{font-size:11.5px}.vl-pz{font-size:11.5px;color:var(--muted);font-family:var(--f-mono)}
+.vl-spent{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:13.5px}
+p.vl-spent{color:var(--muted);font-size:13px;border-style:dashed}
+.vl-chart{margin:10px 0 6px;padding:10px 12px 6px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.vl-chart svg{width:100%;height:auto;display:block}.vl-chart text{font-size:11px;fill:var(--muted);font-family:var(--f-mono)}
+.vl-chart .g{stroke:var(--line);stroke-width:1}.vl-chart .lb{fill:none;stroke:var(--own);stroke-width:2.2}.vl-chart .lm{fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:5 4}.vl-chart .db{fill:var(--own)}
+.vl-chart figcaption{display:flex;gap:16px;font-size:12px;color:var(--muted);padding-top:4px}
+.vl-chart .kb::before,.vl-chart .km::before{content:"";display:inline-block;width:16px;height:0;border-top:2.5px solid var(--own);vertical-align:middle;margin-right:6px}.vl-chart .km::before{border-top:2.5px dashed var(--gold)}
+.sh-buy{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px}
+.sh-buy input{font:inherit;font-size:16px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}#sh-pz{width:80px;text-align:right}
+
 .pill.est{background:transparent;border:1px solid var(--gold);color:var(--ink);font-family:var(--f-mono)}
 .pill.warnp{background:#f3d2c8;color:#6b1f0e;font-family:var(--f-mono)}
 .cond7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
@@ -529,6 +540,13 @@ code{font-family:var(--f-mono);font-size:.92em;background:var(--bg);border:1px s
 .vl-cfg label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
 .vl-cfg small{color:var(--muted)}.vl-in{white-space:nowrap}.vl-in input{width:62px;font:inherit;font-size:16px;text-align:right;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
 @media (max-width:520px){.vl-hero{grid-template-columns:minmax(0,1fr)}.vl-row{grid-template-columns:40px minmax(0,1fr) auto;padding:8px}.vl-th{width:40px}}
+.upd{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;width:min(520px,calc(100% - 32px));padding:10px 14px;border-radius:14px;background:var(--leather);color:#f3ead2;box-shadow:0 12px 30px rgba(0,0,0,.35);font-size:14px}
+.upd .linkbtn{color:#e7d6a6}
+@media (max-width:760px){.upd{bottom:calc(74px + env(safe-area-inset-bottom,0px))}}
+.err-chip{color:#c0563a!important;font-weight:700}
+.err-box{margin:12px 0 18px;padding:12px 14px;border:1px solid #c0563a;border-radius:12px;background:var(--paper)}
+.err-box h3{margin:0 0 6px;font-size:15px}.err-box ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:13px}
+.err-box small{display:block;color:var(--muted);font-family:var(--f-mono);font-size:11.5px;overflow-wrap:anywhere}
 body.booting .owner-only,body.booting .viewer-only{display:none!important}
 body.viewer .owner-only{display:none!important}
 body.owner .viewer-only{display:none!important}
@@ -714,7 +732,7 @@ html,body{overflow-x:clip}
 </header>
 
 <main class="wrap">
-  <div class="syncbar"><div class="sync-wrap"><span class="role-chip" id="role-chip"></span><span id="sync" class="sync" data-state="wait" aria-live="polite">Collegamento…</span><button class="linkbtn owner-only" id="preview-on">Vedi come gli amici</button><button class="linkbtn owner-only" id="logout">Esci</button><button class="linkbtn viewer-only" id="login-open">Sei Leo? Accedi</button></div></div>
+  <div class="syncbar"><div class="sync-wrap"><span class="role-chip" id="role-chip"></span><span id="sync" class="sync" data-state="wait" aria-live="polite">Collegamento…</span><button class="linkbtn owner-only err-chip" id="err-chip" hidden></button><button class="linkbtn owner-only" id="preview-on">Vedi come gli amici</button><button class="linkbtn owner-only" id="logout">Esci</button><button class="linkbtn viewer-only" id="login-open">Sei Leo? Accedi</button></div></div>
   <div class="preview-bar" id="preview-bar"><span>Stai guardando il binder come lo vedono gli amici: vedono i tuoi progressi ma non possono cambiarli.</span><button class="btn" id="preview-off">Torna alla tua vista</button></div>
   <nav class="views" role="tablist" aria-label="Viste">
     <button id="tab-binder" role="tab" data-view="binder">Binder</button>
@@ -814,6 +832,7 @@ html,body{overflow-x:clip}
   <button class="owner-only" data-view="proposte" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span>Proposte<span class="cnt" id="n-prop-m"></span></button>
 </nav>
 <div class="toast owner-only" id="toast" role="status" hidden></div>
+<div class="upd" id="upd" role="status" hidden><span>C'è una nuova versione dell'app.</span><button class="btn primary" id="upd-go">Ricarica</button><button class="linkbtn" id="upd-x">Dopo</button></div>
 <div class="toast vt viewer-only" id="vtoast" role="status" aria-live="polite" hidden></div>
 <div class="scrim" id="lg-scrim" hidden></div>
 <form class="sheet login" id="login" role="dialog" aria-modal="true" aria-labelledby="lg-t" hidden novalidate>
@@ -846,7 +865,7 @@ html,body{overflow-x:clip}
     <button id="st1" data-v="1">Ordinata</button>
     <button id="st2" data-v="2">Nel binder</button>
   </div>
-  <div class="sh-val owner-only" id="sh-val" hidden><div class="sh-val-h"><span id="sh-cond-l">Condizione</span><b id="sh-val-v"></b></div><div class="cond7" id="sh-cond" role="group" aria-label="Condizione della carta"><button type="button" data-c="M" title="Mint">M</button><button type="button" data-c="NM" title="Near Mint">NM</button><button type="button" data-c="EX" title="Excellent">EX</button><button type="button" data-c="GD" title="Good">GD</button><button type="button" data-c="LP" title="Light Played">LP</button><button type="button" data-c="PL" title="Played">PL</button><button type="button" data-c="P" title="Poor">P</button></div><p id="sh-val-t"></p></div>
+  <div class="sh-val owner-only" id="sh-val" hidden><div class="sh-val-h"><span id="sh-cond-l">Condizione</span><b id="sh-val-v"></b></div><div class="cond7" id="sh-cond" role="group" aria-label="Condizione della carta"><button type="button" data-c="M" title="Mint">M</button><button type="button" data-c="NM" title="Near Mint">NM</button><button type="button" data-c="EX" title="Excellent">EX</button><button type="button" data-c="GD" title="Good">GD</button><button type="button" data-c="LP" title="Light Played">LP</button><button type="button" data-c="PL" title="Played">PL</button><button type="button" data-c="P" title="Poor">P</button></div><p id="sh-val-t"></p><div class="sh-buy" id="sh-buy"><label>Pagata <input id="sh-pz" inputmode="decimal" placeholder="—" aria-label="Prezzo pagato in euro"> €</label><label>il <input id="sh-pd" type="date" aria-label="Data d'acquisto"></label><a id="sh-cm" class="linkbtn" target="_blank" rel="noopener">Cardmarket IT ↗</a></div></div>
   <div class="sh-chg owner-only" id="sh-chg" hidden></div>
   <div class="sh-own-acts owner-only"><button class="btn" id="sh-change">Cambia carta</button><label class="btn" id="sh-up-l">Carica immagine<input type="file" id="sh-up" accept="image/*" class="sr"></label><button class="btn" id="sh-pick">Cerca un'altra immagine</button><button class="btn" id="sh-swap">Scambia con un'altra tasca</button><button class="linkbtn" id="sh-up-del" hidden>Togli l'immagine scelta</button></div>
   <div class="pk-panel owner-only" id="pk-panel" hidden><p class="cc-was">Scegli l'immagine da mostrare per questa tasca. La carta resta la stessa.</p>
@@ -876,6 +895,7 @@ html,body{overflow-x:clip}
   </form>
 </div>
 
+<script>window.__ERR=[];addEventListener("error",e=>{if(!e.message&&!e.error)return;__ERR.push({m:String(e.message||e.error),s:String(e.filename||"").split("/").pop()+":"+(e.lineno||0)+":"+(e.colno||0),st:String(e.error&&e.error.stack||"")})});addEventListener("unhandledrejection",e=>{const r=e.reason;__ERR.push({m:String(r&&r.message||r),s:"promise",st:String(r&&r.stack||"")})});</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -1229,7 +1249,7 @@ const WL={carte:{owned:false,ordered:true,q:"",era:"",prio:false,open:new Set()}
 function searchQ(x){const p=parseSet(x);return{en:enName(x.n),it:itName(x.n),num:p.num,set:p.set}}
 function links(x){const q=searchQ(x);const e=encodeURIComponent;
  const tail=q.num.includes("/")?q.num:(q.num+" "+q.set).trim();
- return [["Cardmarket","https://www.cardmarket.com/it/Pokemon/Products/Search?searchString="+e(q.en)],
+ return [["Cardmarket",typeof VREADY!=="undefined"&&VREADY?cmIt(x):"https://www.cardmarket.com/it/Pokemon/Products/Search?searchString="+e(q.en)],
   ["eBay","https://www.ebay.it/sch/i.html?_nkw="+e(q.en+" "+tail)],
   ["Vinted","https://www.vinted.it/catalog?search_text="+e(q.it+" "+tail)],
   ["Immagini","https://www.google.com/search?tbm=isch&q="+e(q.en+" "+q.set+" "+q.num+" pokemon card")]]}
@@ -1262,6 +1282,7 @@ function cardRow(x,p){const st=getS(x.id),m=M(x.id),isOpen=WL.carte.open.has(x.i
     <div class="seg3" role="group" aria-label="Stato">${[["0","Da trovare"],["1","Ordinata"],["2","Presa"]].map(([v,l])=>`<button data-act="st" data-v="${v}" data-id="${x.id}" data-f="st${v}-${x.id}" aria-pressed="${st===+v}">${l}</button>`).join("")}</div>
     <button class="btn" data-act="prio" data-id="${x.id}" data-f="prio-${x.id}" aria-pressed="${!!m.p}">${m.p?"★ Prioritaria":"☆ Segna prioritaria"}</button>
     <label class="price">Spendo al massimo <input type="text" inputmode="decimal" data-act="max" data-id="${x.id}" data-f="max-${x.id}" value="${m.max?String(m.max).replace(".",","):""}" placeholder="—" aria-label="Prezzo massimo in euro"> €</label>
+    ${st>=1?`<label class="price">Pagata <input type="text" inputmode="decimal" data-act="pz" data-id="${x.id}" data-f="pz-${x.id}" value="${m.pz?String(m.pz).replace(".",","):""}" placeholder="—" aria-label="Prezzo pagato in euro"> €</label>`:""}
    </div>
    <label class="notef">Nota<textarea data-act="note" data-id="${x.id}" data-f="note-${x.id}" rows="2" maxlength="300" placeholder="Es. vista al banco 14 a 18 €, condizioni EX">${esc(m.note||"")}</textarea></label>
    <div class="facts"><span>Set: ${esc(setIt(p.set))}${setIt(p.set)!==p.set?" ("+esc(p.set)+")":""}</span><span>Numero: ${esc(p.num||"—")}</span><span>Nome inglese: ${esc(en)}</span><span>${posLabel(x)}</span><button class="linkbtn" data-act="binder" data-id="${x.id}">Vedi nel binder</button></div>
@@ -1361,9 +1382,10 @@ LC.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(!t||t.
  else if(a==="binder"){goBinder(x)}});
 LC.addEventListener("change",e=>{const t=e.target;if(t.dataset.offer){toggleOffer(t.dataset.offer,t.checked);return}const id=t.dataset.id;if(!id)return;
  if(t.type==="checkbox"){setSlot(id,t.checked?2:0);return}
+ if(t.dataset.act==="pz"){const v=parseFloat(String(t.value).replace(/[^\d,.]/g,"").replace(",","."));const ok=isFinite(v)&&v>0;setMeta(id,{pz:ok?Math.round(v*100)/100:null,pd:ok&&!M(id).pd?new Date().toISOString().slice(0,10):M(id).pd||""});listDirty=true}
  if(t.dataset.act==="max"){const v=parseFloat(String(t.value).replace(/[^\d,.]/g,"").replace(",","."));setMeta(id,{max:isFinite(v)&&v>0?Math.round(v*100)/100:null});listDirty=true}
  if(t.dataset.act==="note"){setMeta(id,{note:t.value.trim().slice(0,300)});listDirty=true}});
-LC.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset&&e.target.dataset.act==="max")e.target.blur()});
+LC.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset&&/^(max|pz)$/.test(e.target.dataset.act))e.target.blur()});
 LC.addEventListener("focusout",()=>setTimeout(()=>{if(listDirty&&!typing())renderLists()},0));
 document.getElementById("list-stampe").addEventListener("change",e=>{const t=e.target;if(t.type==="checkbox"&&t.dataset.id)setSlot(t.dataset.id,t.checked?2:0)});
 ["stampe"].forEach(k=>{
@@ -1764,7 +1786,7 @@ function renderDiario(){const box=document.getElementById("v-diario");if(!box||b
  Object.keys(MODS).forEach(id=>{const m=MODS[id];if(m&&m.n&&byId[id])ev.push([m.ts||0,id,`Nuova scelta per la tasca, al posto di ${itName((m.da||{}).n||"")}`+(m.consiglio?` · consigliata da ${m.consiglio}`:"")])});
  Object.keys(UP).forEach(id=>{const v=UP[id],t=typeof v==="number"?v:+(String(v).match(/-(\d{12,})$/)||[])[1]||0;if(byId[id]&&t)ev.push([t,id,byId[id].t==="p"?"Nuova immagine per la stampa":"Nuova immagine"])});
  ev.sort((a,b)=>b[0]-a[0]);let day="";
- box.innerHTML=`<div class="wl-head"><div><h2>Diario del binder</h2><p>Come cresce il binder di Leo: carte arrivate, nuove scelte e immagini delle stampe. Per sfogliarlo come un racconto c'è <a href="viaggio.html">Il viaggio di Johto</a>.</p></div></div><div class="dia" id="dia">${ev.length?ev.slice(0,80).map(([t,id,w])=>{const x=byId[id];
+ box.innerHTML=`<div class="wl-head"><div><h2>Diario del binder</h2><p>Come cresce il binder di Leo: carte arrivate, nuove scelte e immagini delle stampe. Per sfogliarlo come un racconto c'è <a href="viaggio.html">Il viaggio di Johto</a>.</p></div></div>${typeof errBox==="function"?errBox():""}<div class="dia" id="dia">${ev.length?ev.slice(0,80).map(([t,id,w])=>{const x=byId[id];
   const d=new Date(t).toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"});const head=d!==day?`<div class="dia-day">${d}</div>`:"";day=d;
   const im=imgTag(x,"low","dia-th");return head+`<button class="dia-it" data-dia="${id}" style="--era:${x.t==="c"?era(x).c:"#15301f"}">${im||'<span class="dia-th"></span>'}<span><b>${esc(itName(x.n))}</b><small>${esc(w)} · ${posLabel(x)}</small></span></button>`}).join(""):'<div class="ce-empty">Ancora niente: appena arriva una carta la trovi qui.</div>'}</div>`;observeUps()}
 document.getElementById("v-diario").addEventListener("click",e=>{const b=e.target.closest("[data-dia]");if(b)goBinder(byId[b.dataset.dia])});
@@ -2045,6 +2067,19 @@ ckPhoto.addEventListener("change",async()=>{const f=ckPhoto.files&&ckPhoto.files
   ckStatus.textContent=`Letto dalla foto: «${ckQ.value}».${!r.num?" Il numero non si legge: guardalo in basso e aggiungilo qui sopra.":!r.name?" Il nome non si legge, ho cercato solo il numero.":""} Se ho letto male, correggi qui sopra.`+(r.lang==="en"?" Sembra una carta in inglese: il binder la vuole in italiano.":"")}
  catch(e){ckStatus.textContent=navigator.onLine===false?"Per la prima lettura da foto serve la connessione: dopo funziona anche senza.":"Lettura non riuscita: riprova o scrivi il numero qui sopra."}
  finally{ocrMsg=null;ckPhotoL.classList.remove("busy");lbl.textContent="Fotografa la carta"}});
+
+// ================= Registro errori (gli errori arrivano a Leo, non solo sullo schermo di chi li vede) =================
+const APPV="v29";
+(function(){const seen=new Set();let n=0;const NOISE=/ResizeObserver|Failed to fetch|NetworkError|Load failed|network error|QuotaExceeded|AbortError|Script error\.?$/i;
+ const send=e=>{const k=e.m+"|"+e.s;if(!e.m||seen.has(k)||n>=5||NOISE.test(e.m))return;seen.add(k);n++;
+  try{if(window.APP&&APP.logError)APP.logError({...e,v:APPV,p:(location.hash||"#binder").slice(0,60),r:typeof ROLE==="string"?ROLE:""})}catch(x){}};
+ (window.__ERR||[]).forEach(send);window.__ERR={push:send}})();
+var ERRS=[];
+(async()=>{if(await rolePromise!=="owner"||!window.APP||!APP.errors)return;APP.errors(list=>{ERRS=list;paintErr();renderDiario()})})();
+function paintErr(){const c=document.getElementById("err-chip");if(!c)return;c.hidden=!ERRS.length;c.textContent=ERRS.length===1?"⚠ 1 errore":`⚠ ${ERRS.length} errori`}
+document.getElementById("err-chip").onclick=()=>{goView("diario");window.scrollTo(0,0)};
+function errBox(){if(!isOwnerView()||!ERRS||!ERRS.length)return"";return`<section class="err-box" aria-label="Errori dell'app"><h3>Errori dell'app · ${ERRS.length}</h3><ol>${ERRS.slice(0,20).map(e=>`<li><b>${esc(e.m)}</b><small>${new Date(e.ts).toLocaleString("it-IT",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})} · ${esc(e.v||"")} · ${esc(e.r||"")} · ${esc(e.p||"")} · ${esc(e.s||"")}</small><small>${esc((e.ua||"").replace(/^Mozilla\/5\.0 /,""))}</small></li>`).join("")}</ol><p><button class="btn" id="err-clear">Ho visto, cancellali</button></p></section>`}
+document.addEventListener("click",e=>{if(e.target&&e.target.id==="err-clear"){ERRS.slice().forEach(x=>APP.delError(x.id).catch(()=>{}));ERRS=[];paintErr();renderDiario()}});
 // ================= Valore del binder (solo Leo) =================
 // Prezzi: tendenza Cardmarket in euro, presa ogni giorno da TCGdex. Cardmarket non separa le lingue:
 // un coefficiente per epoca porta il prezzo all'italiano, uno per condizione lo porta alla copia reale.
@@ -2062,8 +2097,8 @@ var PIDN=null;function pidCount(pid){if(!pid)return 0;if(!PIDN){PIDN={};Object.v
 const valEra=x=>{const k=eraOf(x)[0];const e=VAL_ERAS.find(e=>e[3].includes(k));return e?e[0]:"moderno"};
 function valueOf(x){const m=M(x.id),own=getS(x.id)===2,declared=own&&COND.includes(m.c),cond=declared?m.c:"NM";
  const lang=VCFG.lang[valEra(x)],ck=VCFG.cond[cond],o={own,cond,declared,lang,ck,v:null};
- if(typeof m.v==="number"&&m.v>0)return{...o,v:m.v,src:"tuo"};
- const r=tcgRef(x,SETS),p=r&&PR[refId(r)];if(!r)return{...o,src:"slegata"};if(!p)return{...o,src:"attesa"};if(!p.c&&!p.usd)return{...o,src:"senza"};
+ const r=tcgRef(x,SETS),p=r&&PR[refId(r)];o.pid=p&&p.pid||null;
+ if(typeof m.v==="number"&&m.v>0)return{...o,v:m.v,src:"tuo"};if(!r)return{...o,src:"slegata"};if(!p)return{...o,src:"attesa"};if(!p.c&&!p.usd)return{...o,src:"senza"};
  const rev=/reverse/i.test(x.s);let b=p.c?(rev?(p.c.th||p.c.a30h):(p.c.trend||p.c.avg30||p.c.avg7||p.c.avg||p.c.low)):0,src="cm";
  const hol=/holo|SIR|\bIR\b|Full Art|segreta|Prime|LEGEND/i.test(x.s),usd=(hol?(p.uh||p.un):(p.un||p.uh))||p.usd;
  if(usd&&(!b||pidCount(p.pid)>1)){b=Math.round(usd*VCFG.usd*100)/100;src="tp"}if(!b)return{...o,src:"senza"};
@@ -2071,6 +2106,10 @@ function valueOf(x){const m=M(x.id),own=getS(x.id)===2,declared=own&&COND.includ
 const NOVAL={slegata:"Non trovo la carta su TCGdex",attesa:"Prezzo non ancora scaricato",senza:"Cardmarket non ha un prezzo"};
 function valHow(r){if(r.src==="tuo")return"Prezzo scritto da te";if(r.v==null)return NOVAL[r.src]+": puoi scriverlo a mano";
  return(r.src==="tp"?`TCGplayer (USA) ${String(r.usd).replace(".",",")} $ ≈ ${eur(r.base)}`:`Cardmarket ${eur(r.base)}`)+` × italiano ${pct(r.lang)}`+(r.ck!==1?` × ${r.cond} ${pct(r.ck)}`:"")}
+const CM_COND={M:1,NM:2,EX:3,GD:4,LP:5,PL:6,P:7};
+// pagina Cardmarket della carta con le sole offerte in italiano, dalla condizione indicata in su
+function cmIt(x,r){r=r||valueOf(x);if(r.pid)return`https://www.cardmarket.com/it/Pokemon/Products?idProduct=${r.pid}&language=5&minCondition=${CM_COND[r.cond]||2}`;
+ return"https://www.cardmarket.com/it/Pokemon/Products/Search?searchString="+encodeURIComponent(enName(x.n))}
 function valTotals(){const own=[],miss=[];all.forEach(x=>{if(x.t==="c")(getS(x.id)===2?own:miss).push(x)});
  const S=a=>a.reduce((s,x)=>s+(valueOf(x).v||0),0);
  return{own,miss,b:S(own),m:S(miss),ord:S(miss.filter(x=>getS(x.id)===1)),undecl:own.filter(x=>!COND.includes(M(x.id).c)),noval:[...own,...miss].filter(x=>valueOf(x).v==null)}}
@@ -2103,7 +2142,13 @@ function paintSheetVal(){const box=document.getElementById("sh-val");if(!box)ret
  grp.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",r.declared&&b.dataset.c===r.cond));
  document.getElementById("sh-val-v").textContent=r.v==null?"—":"≈ "+eur(r.v);
  document.getElementById("sh-val-t").textContent=(r.own&&!r.declared?"Condizione non dichiarata: la conto Near Mint. ":r.own?COND_L[r.cond]+". ":"")+valHow(r);
+ const st=getS(x.id),m=M(x.id),pz=document.getElementById("sh-pz"),pd=document.getElementById("sh-pd");
+ pz.parentNode.hidden=pd.parentNode.hidden=st<1;if(document.activeElement!==pz)pz.value=m.pz>0?String(m.pz).replace(".",","):"";if(document.activeElement!==pd)pd.value=m.pd||"";
+ document.getElementById("sh-cm").href=cmIt(x,r);
  if(r.src==="attesa"){const id=x.id;ensurePrice(x).then(()=>{if(cur&&cur.id===id)paintSheetVal()})}}
+const today=()=>new Date().toISOString().slice(0,10),parseEur=v=>{const n=parseFloat(String(v).replace(/[^\d,.]/g,"").replace(",","."));return isFinite(n)&&n>0?Math.round(n*100)/100:null};
+document.getElementById("sh-pz").addEventListener("change",e=>{if(!cur)return;const v=parseEur(e.target.value),m=M(cur.id);setMeta(cur.id,{pz:v,pd:v&&!m.pd?today():m.pd||""});paintSheetVal();valChanged()});
+document.getElementById("sh-pd").addEventListener("change",e=>{if(!cur)return;setMeta(cur.id,{pd:e.target.value||""});valChanged()});
 document.querySelectorAll("#sh-cond button").forEach(b=>b.onclick=()=>{if(!cur)return;setMeta(cur.id,{c:b.dataset.c});paintSheetVal();valChanged()});
 // ---- la sezione Valore ----
 const VW={tab:"own",only:"",sort:"val"};let VDONE=false;
@@ -2114,7 +2159,21 @@ function vlRow(x){const r=valueOf(x),m=M(x.id),p=parseSet(x),st=getS(x.id),man=t
  const sel=r.own?`<select class="vl-cond${r.declared?"":" undecl"}" data-vc="${x.id}" aria-label="Condizione di ${esc(itName(x.n))}"><option value="">NM?</option>${COND.map(c=>`<option value="${c}"${r.declared&&r.cond===c?" selected":""}>${c}</option>`).join("")}</select>`:"";
  return `<div class="vl-row${r.v==null?" nov":""}"><button class="vl-th" data-vo="${x.id}" aria-label="Apri la tasca di ${esc(itName(x.n))}">${th(x)}</button>
   <div class="vl-txt"><b>${esc(itName(x.n))}</b><small>${esc(setIt(p.set))}${p.num?" "+esc(p.num):""} · ${posLabel(x)}${st===1?" · ordinata":""}</small><small class="vl-how">${esc(valHow(r))}</small></div>
-  <div class="vl-side">${sel}${cap}<span class="vl-v" data-vm="${x.id}">${r.v==null?"—":eur(r.v)}</span><button class="linkbtn vl-man" data-vm="${x.id}">${man?"modifica":"a mano"}</button></div></div>`}
+  <div class="vl-side">${sel}${cap}<span class="vl-v" data-vm="${x.id}">${r.v==null?"—":eur(r.v)}</span>${m.pz>0?`<small class="vl-pz">pagata ${eur(m.pz)}</small>`:""}<span class="vl-acts"><a class="linkbtn" href="${esc(cmIt(x,r))}" target="_blank" rel="noopener" title="Offerte in italiano su Cardmarket">Cardmarket IT ↗</a><button class="linkbtn vl-man" data-vm="${x.id}">${man?"modifica":"a mano"}</button></span></div></div>`}
+// ---- B3: quanto hai speso e quanto valgono oggi le stesse carte ----
+function vlSpent(T){const paid=[...T.own,...T.miss].filter(x=>M(x.id).pz>0);if(!paid.length)return`<p class="vl-spent">Scrivi quanto hai pagato una carta (dalla sua scheda o dalla mancolista): qui vedrai quanto hai speso e quanto vale oggi.</p>`;
+ const sp=paid.reduce((s,x)=>s+M(x.id).pz,0),val=paid.reduce((s,x)=>s+(valueOf(x).v||0),0),d=Math.round(val-sp);
+ return`<div class="vl-spent"><span>Speso finora <b>${eur0(sp)}</b> per ${paid.length} ${paid.length===1?"carta":"carte"}</span><span>oggi valgono <b>≈ ${eur0(val)}</b></span><span class="vl-d ${d>=0?"up":"dn"}">${d>=0?"+":"−"}${eur0(Math.abs(d))}</span></div>`}
+// ---- B2: andamento nel tempo, dallo storico giornaliero ----
+function vlChart(){const ks=Object.keys(VSTORIA).sort();if(ks.length<2)return`<p class="vl-src">Il grafico dell'andamento si riempie un giorno alla volta: ${ks.length?"oggi c'è il primo punto":"il primo punto arriva con i prezzi"}.</p>`;
+ const W=640,H=180,L=56,R=16,T0=14,B=28,pts=ks.map(k=>({k,t:Date.parse(k),b:VSTORIA[k].b||0,m:VSTORIA[k].m||0}));
+ const t0=pts[0].t,t1=pts.at(-1).t,mx=Math.max(...pts.map(p=>Math.max(p.b,p.m)))*1.08||1,X=t=>L+(t1>t0?(t-t0)/(t1-t0):0)*(W-L-R),Y=v=>T0+(1-v/mx)*(H-T0-B);
+ const line=f=>pts.map((p,i)=>(i?"L":"M")+X(p.t).toFixed(1)+" "+Y(f(p)).toFixed(1)).join(""),fd=k=>new Date(k).toLocaleDateString("it-IT",{day:"numeric",month:"short"});
+ const ticks=[0,.5,1].map(f=>Math.round(mx*f/100)*100);
+ return`<figure class="vl-chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Andamento del valore del binder e del costo delle mancanti">${ticks.map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" class="g"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v.toLocaleString("it-IT")} €</text>`).join("")}
+  <path d="${line(p=>p.m)}" class="lm"/><path d="${line(p=>p.b)}" class="lb"/>${pts.length<=40?pts.map(p=>`<circle cx="${X(p.t)}" cy="${Y(p.b)}" r="2.6" class="db"/>`).join(""):""}
+  <text x="${L}" y="${H-8}">${fd(ks[0])}</text><text x="${W-R}" y="${H-8}" text-anchor="end">${fd(ks.at(-1))}</text></svg>
+  <figcaption><span class="kb">Il binder</span><span class="km">Le mancanti</span></figcaption></figure>`}
 function renderValore(){const el=document.getElementById("v-valore");if(!el||!VREADY||!VDONE)return;const T=valTotals();
  const focus=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.vmi;if(focus)return;
  const tot=T.b+T.m,share=tot?Math.round(T.b/tot*100):0,dates=Object.keys(VSTORIA).sort(),today=new Date().toISOString().slice(0,10);
@@ -2129,6 +2188,7 @@ function renderValore(){const el=document.getElementById("v-valore");if(!el||!VR
   <div class="vl-k miss"><span>Per completarlo servono</span><b>≈ ${eur0(T.m)}</b><small>${T.miss.length} carte mancanti, in NM${T.ord?` · ${eur0(T.ord)} già ordinate`:""}</small></div></div>
  <div class="vl-prog" role="img" aria-label="Hai il ${share}% del valore del binder finito"><i style="width:${share}%"></i></div>
  <p class="vl-cap">Hai già il <b>${share}%</b> del valore del binder finito (≈ ${eur0(tot)}).</p>
+ ${vlSpent(T)}${vlChart()}
  <p class="vl-src">${VLOAD?`<span class="vl-load">Scarico i prezzi… ${VLOAD.done} di ${VLOAD.tot}</span>`:`Prezzi Cardmarket ${upd?"del "+new Date(upd).toLocaleDateString("it-IT",{day:"numeric",month:"long"}):"non ancora scaricati"}`}${VFAIL&&!VLOAD?` · ${VFAIL} non scaricati, riprova`:""} · <button class="linkbtn" id="vl-ref"${VLOAD?" disabled":""}>Aggiorna i prezzi</button></p>
  ${nU?`<div class="vl-todo"><span><b>${nU} carte</b> nel binder non hanno la condizione: le conto Near Mint.</span><span><button class="btn" data-vq="undecl">Dichiarale</button><button class="btn" id="vl-allnm">Segna tutte NM</button></span></div>`:""}
  <div class="vl-bar"><div class="seg vl-tabs" role="group" aria-label="Elenco"><button data-vt="own" aria-pressed="${VW.tab==="own"}">Nel binder · ${T.own.length}</button><button data-vt="miss" aria-pressed="${VW.tab==="miss"}">Mancanti · ${T.miss.length}</button></div>
@@ -2169,6 +2229,14 @@ showView();
 const legD=document.getElementById("legend-d");if(legD&&window.matchMedia("(min-width: 761px)").matches)legD.open=true;
 </script>
 
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+<script>
+// Avviso di nuova versione: il service worker nuovo prende il posto del vecchio appena installato;
+// se la pagina era già aperta, chiediamo di ricaricare. Al rientro nell'app (anche dalla Home dell'iPhone) si controlla se c'è un aggiornamento.
+if("serviceWorker" in navigator)addEventListener("load",()=>{const sw=navigator.serviceWorker,had=!!sw.controller;
+ sw.addEventListener("controllerchange",()=>{if(had)document.getElementById("upd").hidden=false});
+ sw.register("sw.js").then(reg=>{const chk=()=>{if(document.visibilityState==="visible")reg.update().catch(()=>{})};
+  document.addEventListener("visibilitychange",chk);setInterval(chk,30*60e3)}).catch(()=>{});
+ document.getElementById("upd-go").onclick=()=>location.reload();document.getElementById("upd-x").onclick=()=>{document.getElementById("upd").hidden=true}});
+</script>
 </body>
 </html>

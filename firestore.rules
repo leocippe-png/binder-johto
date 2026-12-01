@@ -19,6 +19,19 @@ service cloud.firestore {
       allow delete: if leo();
       allow create, update: if leo() && request.resource.data.img is string && request.resource.data.img.size() < 1000000;
     }
+    // registro errori dell'app: chiunque ne lascia uno (campi fissi e corti), solo Leo li legge e li cancella
+    match /errori/{id} {
+      allow read, delete: if leo();
+      allow create: if request.resource.data.keys().hasOnly(['m','s','st','v','p','r','ua','ts'])
+        && request.resource.data.m is string && request.resource.data.m.size() <= 300
+        && request.resource.data.s is string && request.resource.data.s.size() <= 120
+        && request.resource.data.st is string && request.resource.data.st.size() <= 800
+        && request.resource.data.v is string && request.resource.data.v.size() <= 20
+        && request.resource.data.p is string && request.resource.data.p.size() <= 60
+        && request.resource.data.r is string && request.resource.data.r.size() <= 10
+        && request.resource.data.ua is string && request.resource.data.ua.size() <= 160
+        && request.resource.data.ts is number;
+    }
     // messaggi degli amici: chiunque li manda (accesso anonimo); Leo li gestisce, ognuno rilegge i propri con la risposta di Leo
     match /messaggi/{id} {
       allow read: if leo() || (request.auth != null && resource.data.uid == request.auth.uid);

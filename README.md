@@ -31,3 +31,10 @@ Prezzi: tendenza Cardmarket in euro letta da TCGdex (`/v2/en/cards/{set}-{numero
 - `messaggi/*` — messaggi degli amici, con stato e risposta di Leo (li crea chiunque; li gestisce Leo; ogni amico rilegge i propri)
 
 Le immagini delle carte vengono da TCGdex (assets.tcgdex.net), in italiano quando esistono; la ricerca usa l'API pubblica di TCGdex (api.tcgdex.net). In `binder/immagini` ogni tasca può avere: `doc:<id>` (immagine caricata, in `stampe/<id>`), `url:<indirizzo TCGdex>` (immagine scelta) o un numero (formato precedente, `stampe/<tasca>`).
+
+## Come si pubblica
+
+Le modifiche vanno sul ramo `dev`. GitHub Actions (`.github/workflows/prove.yml`) fa girare tutte le prove in `tests/`
+(Firebase finto, TCGdex finto, OCR, iPhone): solo se passano il codice viene portato su `main`, che è il ramo pubblicato
+da GitHub Pages. Per provare in locale: `cd tests && npm ci && node run-all.js`.
+Ad ogni rilascio si alzano insieme `CACHE` in `sw.js` e `APPV` in `index.html`.

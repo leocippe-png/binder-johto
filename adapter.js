@@ -72,8 +72,14 @@
     // senza rete il messaggio resta in coda e parte da solo appena si torna online
     return Promise.race([w.then(function(){ return "inviato"; }), new Promise(function(r){ setTimeout(function(){ r("in coda"); }, 6000); })]);
   }
+  // registro degli errori dell'app: chiunque ne lascia uno (campi fissi e corti), solo Leo li legge e li cancella
+  var cut = function(v, n){ return String(v == null ? "" : v).slice(0, n); };
+  function logError(e){ try { return fs.collection("errori").add({ m: cut(e.m, 300), s: cut(e.s, 120), st: cut(e.st, 800), v: cut(e.v, 20), p: cut(e.p, 60), r: cut(e.r, 10), ua: cut(navigator.userAgent, 160), ts: Date.now() }).catch(function(){}); } catch (x) {} }
+  function errors(cb){ authReady.then(function(u){ if (!isLeo(auth.currentUser || u)) return;
+    fs.collection("errori").onSnapshot({ includeMetadataChanges: false }, function(qs){ var it = []; qs.forEach(function(d){ it.push(Object.assign({ id: d.id }, d.data())); }); it.sort(function(a, b){ return b.ts - a.ts; }); cb(it); }, function(){}); }); }
+  function delError(id){ return fs.collection("errori").doc(id).delete(); }
   window.APP = {
-    send: send,
+    send: send, logError: logError, errors: errors, delError: delError,
     login: function(email, pw){ return auth.signInWithEmailAndPassword(email, pw); },
     logout: function(){ return auth.signOut(); },
     isLeo: async function(){ await authReady; return isLeo(auth.currentUser); },
