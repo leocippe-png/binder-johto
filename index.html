@@ -2088,7 +2088,7 @@ ckPhoto.addEventListener("change",async()=>{const f=ckPhoto.files&&ckPhoto.files
  finally{ocrMsg=null;ckPhotoL.classList.remove("busy");lbl.textContent="Fotografa la carta"}});
 
 // ================= Registro errori (gli errori arrivano a Leo, non solo sullo schermo di chi li vede) =================
-const APPV="v31";
+const APPV="v32";
 (function(){const seen=new Set();let n=0;const NOISE=/ResizeObserver|Failed to fetch|NetworkError|Load failed|network error|QuotaExceeded|AbortError|Script error\.?$/i;
  const send=e=>{const k=e.m+"|"+e.s;if(!e.m||seen.has(k)||n>=5||NOISE.test(e.m))return;seen.add(k);n++;
   try{if(window.APP&&APP.logError)APP.logError({...e,v:APPV,p:(location.hash||"#binder").slice(0,60),r:typeof ROLE==="string"?ROLE:""})}catch(x){}};
@@ -2104,9 +2104,9 @@ document.addEventListener("click",e=>{if(e.target&&e.target.id==="err-clear"){ER
 // un coefficiente per epoca porta il prezzo all'italiano, uno per condizione lo porta alla copia reale.
 var COND=["M","NM","EX","GD","LP","PL","P"],COND_L={M:"Mint",NM:"Near Mint",EX:"Excellent",GD:"Good",LP:"Light Played",PL:"Played",P:"Poor"};
 var VAL_ERAS=[["vintage","Wizards ed e-Card","1999–2003",["wotc","neo","ecard"]],["hgss","Diamante e Perla, HeartGold SoulSilver","2008–11",["dp","hgss"]],["xysm","XY e Sole e Luna","2016–19",["xy","sl"]],["moderno","Spada e Scudo, Scarlatto e Violetto, Megaevoluzione","2021–26",["swsh","sv","meg"]]];
-var VCFG0={cond:{M:1,NM:1,EX:.8,GD:.65,LP:.5,PL:.3,P:.15},lang:{vintage:.6,hgss:.65,xysm:.7,moderno:.8},usd:.9,deal:.8,fair:1.05};
+var VCFG0={cond:{M:1,NM:1,EX:.8,GD:.65,LP:.5,PL:.3,P:.15},lang:{vintage:.6,hgss:.65,xysm:.7,moderno:.8},usd:.9,deal:.8,fair:1.05,min:.3};
 var VFAIL=0,VKEY=KEY+"-valore",PKEY=KEY+"-prezzi",VCFG=JSON.parse(JSON.stringify(VCFG0)),VSTORIA={},PR={},VLOAD=null,vref=null;
-const vMerge=c=>({cond:{...VCFG0.cond,...((c||{}).cond||{})},lang:{...VCFG0.lang,...((c||{}).lang||{})},usd:(c&&c.usd>0)?c.usd:VCFG0.usd,deal:(c&&c.deal>0)?c.deal:VCFG0.deal,fair:(c&&c.fair>0)?c.fair:VCFG0.fair});
+const vMerge=c=>({cond:{...VCFG0.cond,...((c||{}).cond||{})},lang:{...VCFG0.lang,...((c||{}).lang||{})},usd:(c&&c.usd>0)?c.usd:VCFG0.usd,deal:(c&&c.deal>0)?c.deal:VCFG0.deal,fair:(c&&c.fair>0)?c.fair:VCFG0.fair,min:(c&&c.min>=0)?c.min:VCFG0.min});
 try{const c=JSON.parse(localStorage.getItem(VKEY)||"null");if(c){VCFG=vMerge(c.cfg);VSTORIA=c.storia||{}}}catch(e){}
 try{PR=JSON.parse(localStorage.getItem(PKEY)||"{}")||{}}catch(e){PR={}}
 const savePR=()=>{PIDN=null;try{localStorage.setItem(PKEY,JSON.stringify(PR))}catch(e){}};
@@ -2132,7 +2132,7 @@ function cmIt(x,r){r=r||valueOf(x);if(r.pid)return`https://www.cardmarket.com/it
 // ---- Soglie di prezzo (B9) e verdetto su un prezzo trovato (B24) ----
 // stima in italiano NM della carta, poi portata alla condizione della copia trovata
 function fairOf(x,cond){const r=valueOf(x);if(r.v==null)return null;const nm=r.own?r.v/(VCFG.cond[r.cond]||1):r.v;return Math.round(nm*(VCFG.cond[cond||"NM"]||1)*100)/100}
-function soglie(x,cond){const f=fairOf(x,cond);return f==null?null:{deal:Math.round(f*VCFG.deal*100)/100,fair:Math.round(f*VCFG.fair*100)/100,est:f}}
+function soglie(x,cond){let f=fairOf(x,cond);if(f==null)return null;f=Math.max(f,VCFG.min||0);return {deal:Math.round(f*VCFG.deal*100)/100,fair:Math.round(f*VCFG.fair*100)/100,est:f}}
 function priceVerdict(x,price,cond){const S=soglie(x,cond),m=M(x.id);if(!S)return{k:"na",t:"Non ho ancora una stima per questa carta: puoi scriverla a mano nella sezione Valore."};
  const d=Math.round((price/S.est-1)*100),c=cond||"NM";
  const v=price<=S.deal?{k:"deal",h:"Affare",t:`${-d}% sotto la stima per una ${c} italiana (≈ ${eur(S.est)}).`}:price<=S.fair?{k:"fair",h:"Prezzo giusto",t:`In linea con la stima per una ${c} italiana (≈ ${eur(S.est)}).`}
@@ -2231,7 +2231,7 @@ function renderValore(){const el=document.getElementById("v-valore");if(!el||!VR
   <p>È una stima: per le carte che contano, guarda su Cardmarket con il filtro Italiano e scrivi il prezzo a mano, che vince sempre.</p>
   <div class="vl-cfg"><fieldset><legend>Italiano rispetto al prezzo Cardmarket</legend>${VAL_ERAS.map(([k,l,y])=>`<label><span>${l} <small>${y}</small></span><span class="vl-in"><input type="number" min="5" max="150" step="5" inputmode="numeric" data-vl="${k}" value="${Math.round(VCFG.lang[k]*100)}"> %</span></label>`).join("")}</fieldset>
   <fieldset><legend>Condizione rispetto a Near Mint</legend>${COND.map(c=>`<label><span>${c} <small>${COND_L[c]}</small></span><span class="vl-in"><input type="number" min="0" max="150" step="5" inputmode="numeric" data-vcf="${c}" value="${Math.round(VCFG.cond[c]*100)}"> %</span></label>`).join("")}</fieldset>
-  <fieldset><legend>Soglie di prezzo per comprare</legend><label><span>Affare <small>fino a questa quota della stima</small></span><span class="vl-in"><input type="number" min="10" max="150" step="5" inputmode="numeric" data-vsg="deal" value="${Math.round(VCFG.deal*100)}"> %</span></label><label><span>Prezzo giusto <small>fino a questa quota della stima</small></span><span class="vl-in"><input type="number" min="50" max="200" step="5" inputmode="numeric" data-vsg="fair" value="${Math.round(VCFG.fair*100)}"> %</span></label></fieldset>
+  <fieldset><legend>Soglie di prezzo per comprare</legend><label><span>Affare <small>fino a questa quota della stima</small></span><span class="vl-in"><input type="number" min="10" max="150" step="5" inputmode="numeric" data-vsg="deal" value="${Math.round(VCFG.deal*100)}"> %</span></label><label><span>Prezzo giusto <small>fino a questa quota della stima</small></span><span class="vl-in"><input type="number" min="50" max="200" step="5" inputmode="numeric" data-vsg="fair" value="${Math.round(VCFG.fair*100)}"> %</span></label><label><span>Prezzo minimo <small>sotto questo nessuno vende davvero una carta italiana</small></span><span class="vl-in"><input inputmode="decimal" data-vmin value="${String(VCFG.min).replace(".",",")}"> €</span></label></fieldset>
   <fieldset><legend>Ripiego TCGplayer</legend><label><span>Cambio dollaro → euro <small>se Cardmarket non ha un prezzo, uso TCGplayer (USA)</small></span><span class="vl-in"><input type="number" min="0.5" max="1.5" step="0.01" inputmode="decimal" data-vusd value="${VCFG.usd}"> €/$</span></label></fieldset></div>
   <button class="linkbtn" id="vl-reset">Rimetti i valori consigliati</button></details>`}
 const VEL=document.getElementById("v-valore");
@@ -2253,6 +2253,7 @@ VEL.addEventListener("change",e=>{const t=e.target;
  if(t.dataset.vc!==undefined&&t.dataset.vc){setMeta(t.dataset.vc,{c:t.value});valChanged();t.classList.toggle("undecl",!t.value);return}
  if(t.id==="vl-sort"){VW.sort=t.value;return renderValore()}
  if(t.id==="vl-cred"){const v=parseFloat(String(t.value).replace(/[^\d,.]/g,"").replace(",","."));VCRED=isFinite(v)&&v>0?Math.round(v):0;try{localStorage.setItem(KEY+"-credito",VCRED)}catch(e){}return renderValore()}
+ if(t.hasAttribute("data-vmin")){const v=parseFloat(String(t.value).replace(",","."));if(v>=0&&v<20){VCFG.min=Math.round(v*100)/100;saveVal();valChanged()}return}
  if(t.dataset.vsg){const v=parseFloat(String(t.value).replace(",","."))/100;if(v>0&&v<3){VCFG[t.dataset.vsg]=Math.round(v*100)/100;saveVal();valChanged()}return}
  const v=Math.max(0,Math.min(150,parseFloat(t.value)||0))/100;
  if(t.dataset.vusd!==undefined){const u=parseFloat(String(t.value).replace(",","."));if(u>0){VCFG.usd=Math.round(u*100)/100;saveVal();valChanged()}return}

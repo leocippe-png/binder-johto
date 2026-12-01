@@ -51,6 +51,7 @@ async function page(b,opts){const ctx=await b.newContext(opts);
  const cr=await p.evaluate(()=>({t:document.querySelector('.vl-cred').textContent,n:document.querySelectorAll('.vl-cred li').length,first:(document.querySelector('.vl-cred li')||{}).textContent||''}));
  ok(cr.n>0&&/A prezzo giusto ci stanno/.test(cr.t)&&/★/.test(cr.first)&&cr.first.startsWith(pri),'B9 con 60 € propone '+cr.n+' carte, prima la prioritaria: '+cr.first.slice(0,60));
  ok(await p.evaluate(()=>document.querySelectorAll('.vl-soglie').length>0),'B9 soglie nelle righe delle mancanti');
+ ok(await p.evaluate(()=>all.filter(x=>x.t==='c'&&soglie(x)).every(x=>soglie(x).est>=VCFG.min)),'B9 nessuna soglia sotto il prezzo minimo ('+(await p.evaluate(()=>VCFG.min))+' €)');
  await p.screenshot({path:path.join(__dirname,'sprint2-credito.png')});
  // B24: verdetto sul prezzo trovato
  await p.goto('http://app.test/#controlla');await p.waitForTimeout(500);await p.fill('#ck-q','Mareep 65/111');await p.waitForTimeout(400);
