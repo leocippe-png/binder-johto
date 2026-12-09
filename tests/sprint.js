@@ -63,5 +63,11 @@ async function page(b,opts){const ctx=await b.newContext(opts);
  const a3=await pv((est*1.6).toFixed(2));ok(/^Caro\./.test(a3),'B24 +60% → '+a3);
  const a4=await pv((est*0.7).toFixed(2),'PL');ok(/^Caro\./.test(a4),'B24 70% della stima ma in PL → '+a4);
  await p.screenshot({path:path.join(__dirname,'sprint2-verdetto.png')});
+ // Link Cardmarket IT in Controlla, segue la condizione scelta
+ const cm1=await p.getAttribute('.ck-price .ck-cm a','href');
+ ok(/language=5/.test(cm1)&&/minCondition=6/.test(cm1),'Controlla: link Cardmarket IT con la condizione scelta (PL): '+cm1);
+ await p.selectOption('[data-ckc]','EX');await p.waitForTimeout(150);
+ ok(/minCondition=3/.test(await p.getAttribute('.ck-price .ck-cm a','href')),'Controlla: il link segue la condizione (EX)');
+ await p.screenshot({path:path.join(__dirname,'controlla-cm.png')});
  const all=[...a.errs,...p.errs].filter(m=>!m.includes('prova del registro'));console.log('errori:',all);if(all.length)fail.push('errori pagina');
  await b.close();if(fail.length){console.log('FALLITE:',fail.length);process.exit(1)}})();

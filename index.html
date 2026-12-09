@@ -487,6 +487,7 @@ code{font-family:var(--f-mono);font-size:.92em;background:var(--bg);border:1px s
 .vl-cred{margin:4px 0 12px;padding:12px 14px;border:1px solid var(--gold);border-radius:12px;background:var(--paper);font-size:13.5px}
 .vl-cred>label{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700}.vl-cred input{width:90px;font:inherit;font-size:16px;text-align:right;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .vl-cred p{margin:8px 0 4px}.vl-cred ol{margin:0;padding-left:20px;display:grid;gap:4px}.vl-cred li span:first-child{margin-right:8px}.vl-cred li small{color:var(--muted)}.vl-cred li{line-height:1.5}
+.ck-cm{margin:8px 0 0;font-size:14px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}.ck-cm small{color:var(--muted)}
 .ck-price{margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
 .ck-price-in{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:13.5px}
 .ck-price input{width:90px;font:inherit;font-size:16px;text-align:right;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
@@ -1974,7 +1975,7 @@ function verdict(x,lead){const st=getS(x.id),p=parseSet(x),pos=posOf(x);
   <div class="ck-main">${th(x,true)}<div class="ck-info"><h3>${esc(itName(x.n))}</h3>
    <p class="ck-set">${esc(setIt(p.set))}${setIt(p.set)!==p.set?` <span>(${esc(p.set)})</span>`:""} · <b>${esc(p.num||"senza numero")}</b>${p.variant?" · "+esc(p.variant):""}</p>
    <p class="ck-pos"><span class="ck-big">p. ${x.page}</span><span class="ck-big">riga ${pos.r}</span><span class="ck-big">col. ${pos.c}</span></p>
-   <p class="ck-side">${sideOf(x.page)} · ${esc(x.pageTitle)}</p>${lang}${st<2?ckPriceBox(x):""}
+   <p class="ck-side">${sideOf(x.page)} · ${esc(x.pageTitle)}</p>${lang}${st<2?ckPriceBox(x):ckCm(x)}
    <div class="ck-act">${acts}</div></div>${miniPage(x)}</div></article>`}
 function ckRow(x){const st=getS(x.id),p=parseSet(x);
  const lbl=isOwnerView()?(st===2?"già nel binder":st===1?"ordinata":"ti serve"):(st===2?"Leo ce l'ha":st===1?"ordinata da Leo":"a Leo manca");
@@ -1982,12 +1983,14 @@ function ckRow(x){const st=getS(x.id),p=parseSet(x);
 let ckPick=null;
 // ---- B24: prezzo trovato al banco o su Vinted → affare, giusto o caro ----
 const CKP={id:null,price:"",cond:"NM"};
-function ckPriceBox(x){if(typeof VREADY==="undefined"||!VREADY)return"";if(CKP.id!==x.id){CKP.id=x.id;CKP.price="";CKP.cond="NM"}
+function ckCm(x,cond){if(typeof VREADY==="undefined"||!VREADY||!isOwnerView())return"";const c=cond||valueOf(x).cond||"NM";
+ return`<p class="ck-cm"><a class="linkbtn" href="${esc(cmIt(x,null,c))}" target="_blank" rel="noopener">Cardmarket IT ↗</a> <small>offerte in italiano, da ${c} in su</small></p>`}
+function ckPriceBox(x){if(typeof VREADY==="undefined"||!VREADY||!isOwnerView())return"";if(CKP.id!==x.id){CKP.id=x.id;CKP.price="";CKP.cond="NM"}
  const S=soglie(x),pv=parseFloat(String(CKP.price).replace(",","."));if(!S&&valueOf(x).src==="attesa")ensurePrice(x).then(()=>{if(ckPick===x.id||CKP.id===x.id)ckRefresh()});
  const v=pv>0?priceVerdict(x,pv,CKP.cond):null;
  return`<div class="ck-price"><div class="ck-price-in"><label>Prezzo trovato <input data-ckp inputmode="decimal" value="${esc(CKP.price)}" placeholder="€" aria-label="Prezzo trovato in euro"></label>
   <label>Condizione <select data-ckc aria-label="Condizione della copia trovata">${COND.map(c=>`<option${c===CKP.cond?" selected":""}>${c}</option>`).join("")}</select></label></div>
-  ${v?`<p class="ck-pv ${v.k}">${v.h?`<b>${v.h}.</b> `:""}${esc(v.t)}</p>`:S?`<p class="ck-pv">Per una ${CKP.cond} italiana: affare fino a ${eur(Math.round(S.est*VCFG.deal*100)/100)}, prezzo giusto fino a ${eur(Math.round(S.est*VCFG.fair*100)/100)}.</p>`:`<p class="ck-pv">Prezzo di mercato non ancora scaricato.</p>`}</div>`}
+  ${v?`<p class="ck-pv ${v.k}">${v.h?`<b>${v.h}.</b> `:""}${esc(v.t)}</p>`:S?`<p class="ck-pv">Per una ${CKP.cond} italiana: affare fino a ${eur(Math.round(S.est*VCFG.deal*100)/100)}, prezzo giusto fino a ${eur(Math.round(S.est*VCFG.fair*100)/100)}.</p>`:`<p class="ck-pv">Prezzo di mercato non ancora scaricato.</p>`}${ckCm(x,CKP.cond)}</div>`}
 function ckRun(){const q=ckQ.value.trim();
  if(!q){ckOut.innerHTML=`<div class="ck-empty"><p>Cosa scrivere:</p><ul><li>il <b>numero</b> stampato in basso, con o senza il totale: <code>12/165</code>, <code>016/128</code>, <code>TG12</code>, <code>XY177</code></li><li>oppure il <b>nome</b>, in italiano o in inglese: <code>Feraligatr</code>, <code>Psyduck di Misty</code></li><li>meglio ancora entrambi: <code>Meganium 18/165</code></li></ul><p class="ck-tip">Oppure tocca <b>Fotografa la carta</b>: leggo nome e numero dalla foto. Tienila dritta, che riempia l'inquadratura, senza riflessi.</p></div>`;return}
  const Q=ckParse(q);
@@ -2007,7 +2010,7 @@ function ckRun(){const q=ckQ.value.trim();
  const list=sc.slice(0,12).map(r=>r[0]);
  ckOut.innerHTML=`<p class="ck-lead">${sc.length} carte del binder corrispondono: quale hai in mano? Guarda il numero in basso.</p><div class="ck-list">${list.map(ckRow).join("")}</div>${sc.length>12?`<p class="ck-note">Ne mostro 12: aggiungi il numero o il set per restringere.</p>`:""}`}
 let ckT=0;CK.addEventListener("input",e=>{if(e.target.dataset&&e.target.dataset.ckp!==undefined){CKP.price=e.target.value;const pv=CK.querySelector(".ck-price");const x=byId[CKP.id];if(pv&&x){const tmp=document.createElement("div");tmp.innerHTML=ckPriceBox(x);pv.querySelector(".ck-pv").replaceWith(tmp.querySelector(".ck-pv"))}}});
-CK.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.ckc!==undefined){CKP.cond=e.target.value;const x=byId[CKP.id];const pv=CK.querySelector(".ck-price");if(pv&&x){const tmp=document.createElement("div");tmp.innerHTML=ckPriceBox(x);pv.querySelector(".ck-pv").replaceWith(tmp.querySelector(".ck-pv"))}}});
+CK.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.ckc!==undefined){CKP.cond=e.target.value;const x=byId[CKP.id];const pv=CK.querySelector(".ck-price");if(pv&&x){const tmp=document.createElement("div");tmp.innerHTML=ckPriceBox(x);pv.querySelector(".ck-pv").replaceWith(tmp.querySelector(".ck-pv"));const a=pv.querySelector(".ck-cm");if(a)a.replaceWith(tmp.querySelector(".ck-cm"))}}});
 ckQ.addEventListener("input",()=>{ckPick=null;ckJust=null;clearTimeout(ckT);ckT=setTimeout(ckRun,120)});
 ckQ.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();clearTimeout(ckT);ckRun();const b=ckOut.querySelector('[data-ck="put"],.ck-row');if(b&&!window.matchMedia("(pointer: coarse)").matches)b.focus()}});
 const ckLog=[];
@@ -2088,7 +2091,7 @@ ckPhoto.addEventListener("change",async()=>{const f=ckPhoto.files&&ckPhoto.files
  finally{ocrMsg=null;ckPhotoL.classList.remove("busy");lbl.textContent="Fotografa la carta"}});
 
 // ================= Registro errori (gli errori arrivano a Leo, non solo sullo schermo di chi li vede) =================
-const APPV="v32";
+const APPV="v33";
 (function(){const seen=new Set();let n=0;const NOISE=/ResizeObserver|Failed to fetch|NetworkError|Load failed|network error|QuotaExceeded|AbortError|Script error\.?$/i;
  const send=e=>{const k=e.m+"|"+e.s;if(!e.m||seen.has(k)||n>=5||NOISE.test(e.m))return;seen.add(k);n++;
   try{if(window.APP&&APP.logError)APP.logError({...e,v:APPV,p:(location.hash||"#binder").slice(0,60),r:typeof ROLE==="string"?ROLE:""})}catch(x){}};
@@ -2127,7 +2130,7 @@ function valHow(r){if(r.src==="tuo")return"Prezzo scritto da te";if(r.v==null)re
  return(r.src==="tp"?`TCGplayer (USA) ${String(r.usd).replace(".",",")} $ ≈ ${eur(r.base)}`:`Cardmarket ${eur(r.base)}`)+` × italiano ${pct(r.lang)}`+(r.ck!==1?` × ${r.cond} ${pct(r.ck)}`:"")}
 const CM_COND={M:1,NM:2,EX:3,GD:4,LP:5,PL:6,P:7};
 // pagina Cardmarket della carta con le sole offerte in italiano, dalla condizione indicata in su
-function cmIt(x,r){r=r||valueOf(x);if(r.pid)return`https://www.cardmarket.com/it/Pokemon/Products?idProduct=${r.pid}&language=5&minCondition=${CM_COND[r.cond]||2}`;
+function cmIt(x,r,cond){r=r||valueOf(x);if(r.pid)return`https://www.cardmarket.com/it/Pokemon/Products?idProduct=${r.pid}&language=5&minCondition=${CM_COND[cond||r.cond]||2}`;
  return"https://www.cardmarket.com/it/Pokemon/Products/Search?searchString="+encodeURIComponent(enName(x.n))}
 // ---- Soglie di prezzo (B9) e verdetto su un prezzo trovato (B24) ----
 // stima in italiano NM della carta, poi portata alla condizione della copia trovata
